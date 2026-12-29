@@ -1,0 +1,55 @@
+.motris-footer {
+	display: flex;
+	align-items: flex-start;
+	flex-wrap: wrap;
+	gap: 1rem 3rem;
+	max-width: var(--wp--style--global--wide-size);
+	margin: auto;
+	padding-block: 1rem;
+	overflow-wrap: anywhere;
+}
+
+.motris-footer a {
+	display: block;
+	padding-block: .625rem;
+	color: var(--wp--preset--color--white);
+	text-decoration: none;
+}
+
+.motris-footer__brand {
+	font: var(--wp--custom--weight--heavy) var(--wp--preset--font-size--brand)/var(--wp--custom--leading--compact) var(--wp--preset--font-family--manrope);
+	letter-spacing: .04em;
+}
+
+.motris-footer__brand::before {
+	content: "";
+	display: inline-block;
+	width: .3em;
+	height: .73em;
+	margin-inline: .1em .45em;
+	background: var(--wp--preset--color--orange);
+	transform: skew(-18deg);
+}
+
+.motris-footer nav {
+	flex: 1 1 28rem;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+	column-gap: 1rem;
+	font-size: var(--wp--preset--font-size--detail);
+}
+
+.motris-footer a:is(:hover, :focus-visible) {
+	text-decoration: underline;
+	text-decoration-color: var(--wp--preset--color--orange);
+	text-underline-offset: .35em;
+}
+
+@media (max-width: 42rem) {
+	.motris-footer nav {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: flex-start;
+		border-top: 1px solid #ffffff40;
+		padding-block-start: .75rem;
+	}
+}

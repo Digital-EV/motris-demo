@@ -1,0 +1,14 @@
+#motris-cart article { display:flex; flex-wrap:wrap; gap:.75rem; margin-block:1rem; }
+#motris-cart input[type=number] { width:5rem; }
+#motris-basket { overflow-wrap:anywhere; }
+#motris-basket :is(input,textarea,button) { box-sizing:border-box; max-width:100%; padding:.55rem; }
+#motris-basket button, #motris-basket summary, #motris-mini button { cursor:pointer; margin-block:.4rem; }
+#motris-cart article { align-items:center; padding:1rem; border:1px solid var(--wp--preset--color--border); border-radius:1rem; }
+#motris-cart article div { flex:1 1 16rem; min-width:0; }
+#motris-cart small, #motris-basket label { display:block; margin-block:.4rem; }
+#motris-mini { margin:0 0 0 auto; width:min(26rem,86vw); height:100dvh; max-height:100dvh; box-sizing:border-box; border:none; color:var(--wp--preset--color--navy); overflow-wrap:anywhere; }
+#motris-mini::backdrop { background:rgb(9 25 39 / 45%); }
+@media(prefers-reduced-motion:no-preference) {
+	#motris-mini[open] { animation:motris-slide-in .23s ease-out; }
+	@keyframes motris-slide-in { from { transform:translateX(100%); } }
+}

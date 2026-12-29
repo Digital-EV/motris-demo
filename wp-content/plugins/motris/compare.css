@@ -1,0 +1,127 @@
+.motris-comparison {
+	width: min(100% - 2rem, var(--wp--style--global--wide-size));
+	margin: 2rem auto;
+	overflow-wrap: anywhere;
+}
+
+.motris-compare-scroll {
+	border-radius: .75rem;
+	overflow: auto;
+	max-height: 72vh;
+	margin-bottom: 2rem;
+}
+
+.motris-compare-scroll table {
+	border-spacing: 0;
+	width: 100%;
+	text-align: left;
+}
+
+.motris-compare-scroll :is(td, th) {
+	min-width: 11rem;
+	max-width: 19rem;
+	padding: .875rem;
+	border-bottom: 1px solid var(--wp--preset--color--navy);
+	vertical-align: top;
+}
+
+.motris-compare-scroll thead th {
+	z-index: 2;
+	position: sticky;
+	top: 0;
+	background: var(--wp--preset--color--navy);
+	color: white;
+}
+
+#motris-comparison thead del { color: var(--wp--preset--color--surface); }
+
+@media (max-width: 540px) {
+	.motris-comparison:has(#motris-comparison) { width: 100%; }
+	.motris-compare-scroll {
+		container-type: inline-size;
+		scroll-snap-type: x proximity;
+		scroll-padding-inline-start: 38%;
+	}
+	.motris-compare-scroll :is(td, th) {
+		box-sizing: border-box;
+		padding: .625rem;
+		min-width: 62cqw;
+		font-size: var(--wp--preset--font-size--detail);
+	}
+	.motris-compare-scroll th:first-child {
+		position: sticky;
+		left: 0;
+		padding-inline-end: .25rem;
+		hyphens: auto;
+		min-width: 38cqw;
+		max-width: 38cqw;
+		font-size: var(--wp--preset--font-size--caption);
+	}
+	.motris-compare-scroll thead th:first-child { z-index: 3; }
+	.motris-compare-scroll thead th:not(:first-child) { scroll-snap-align: start; }
+	.motris-compare-scroll tbody th {
+		z-index: 1;
+		background: white;
+	}
+	.motris-compare-scroll .compare-diff th {
+		background: var(--wp--preset--color--surface);
+		box-shadow: inset .25rem 0 var(--wp--preset--color--orange);
+	}
+}
+
+.motris-compare-scroll thead a {
+	color: inherit;
+}
+
+.motris-compare-scroll tr.compare-diff {
+	background: var(--wp--preset--color--surface);
+	box-shadow: inset .25rem 0 var(--wp--preset--color--orange);
+}
+
+.motris-compare-scroll span.compare-diff {
+	display: inline-block;
+	margin-top: .5rem;
+	padding-inline-start: .625rem;
+	border-inline-start: 3px solid var(--wp--preset--color--orange);
+}
+
+#motris-comparison:has(#compare-diff:checked) .compare-same {
+	display: none;
+}
+
+[data-compare], .motris-comparison button {
+	background: var(--wp--preset--color--white);
+	border: 1px solid currentColor;
+	color: var(--wp--preset--color--blue);
+	font: inherit;
+	padding: .5rem .75rem;
+	min-height: 2.75rem;
+	border-radius: .5rem;
+	cursor: pointer;
+}
+
+#compare-management:not([hidden]) {
+	display: flex;
+	gap: 1rem;
+	align-items: center;
+	flex-wrap: wrap;
+	margin-bottom: 1rem;
+}
+
+#compare-management input {
+	width: min(100%, 22rem);
+	padding: .6rem;
+	border-radius: .5rem;
+	border: 1px solid currentColor;
+	box-sizing: border-box;
+	font: inherit;
+}
+
+.motris-compare-scroll button {
+	margin-block: .25rem;
+}
+
+[data-compare]:hover, .motris-comparison button:hover {
+	background: var(--wp--preset--color--blue);
+	color: var(--wp--preset--color--white);
+}

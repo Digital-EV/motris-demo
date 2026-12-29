@@ -1,0 +1,147 @@
+main .wp-block-group:has(> .wc-block-product-results-count) {
+	flex-wrap: wrap;
+	gap: .5rem;
+	margin-bottom: 1rem;
+}
+main select[name="orderby"] {
+	box-sizing: border-box;
+	/* Override the inline viewport cap once the sorting row wraps. */
+	max-width: 100% !important;
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: .5rem;
+	padding-inline: .625rem;
+	color: var(--wp--preset--color--navy);
+	background: white;
+	font-size: var(--wp--preset--font-size--detail);
+}
+.motris-display {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .5rem;
+	align-items: center;
+}
+.motris-display .wc-block-components-notices { flex-basis: 100%; }
+.motris-display .wc-block-components-notices:not(:has(*)) { display: none; }
+.motris-display span { margin-inline-start: auto; }
+.motris-display :is(button,a) {
+	padding: .6rem .85rem;
+	background: var(--wp--preset--color--surface);
+	border: 0;
+	border-radius: .5rem;
+	color: var(--wp--preset--color--navy);
+	cursor: pointer;
+	text-decoration: none;
+}
+.motris-display :is([aria-pressed=true],[aria-current=true],:hover) {
+	background: var(--wp--preset--color--blue);
+	color: var(--wp--preset--color--white);
+}
+.motris-specs { display: none; }
+.motris-list .motris-specs { display: block; }
+main [data-is-inherited] .wc-block-product { min-width: 0; overflow-wrap: anywhere; }
+/* Broken lazy images with sizes="auto" can otherwise expand to 1500px on Back. */
+main [data-is-inherited] .wc-block-components-product-image--aspect-ratio-1-1 img {
+	width: 100%;
+	height: auto;
+	contain-intrinsic-size: none;
+}
+.motris-list main ul.wc-block-product-template[data-is-inherited] {
+	grid-template-columns: 1fr !important;
+}
+@media (max-width: 540px) {
+	main [data-is-inherited] .wc-block-product { grid-column: 1 / -1; }
+	main .wc-block-product-results-count + form { width: 100%; }
+	.motris-display { display: grid; grid-template-columns: repeat(4, 1fr); }
+	.motris-display button[data-view] { grid-column: span 2; }
+	.motris-display .wc-block-components-notices { grid-column: 1 / -1; }
+	.motris-display span { white-space: nowrap; }
+	.motris-display a { text-align: center; }
+}
+@media (min-width: 660px) {
+	.motris-list main [data-is-inherited] li.wc-block-product {
+		display: grid;
+		grid-template-columns: minmax(10rem,25%) 1fr;
+		column-gap: 1rem;
+	}
+	.motris-list main [data-is-inherited] li.wc-block-product > * { grid-column: 2; }
+	.motris-list main [data-is-inherited] li.wc-block-product > .wp-block-woocommerce-product-image {
+		grid-column: 1;
+		grid-row: 1 / span 8;
+	}
+}
+.motris-card, .motris-specs {
+	font-size: var(--wp--preset--font-size--detail);
+	line-height: 1.5;
+	text-align: center;
+}
+.motris-buy, .motris-labels {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: .4rem;
+}
+.motris-labels span {
+	background: var(--wp--preset--color--surface);
+	color: var(--wp--preset--color--blue);
+	font-weight: var(--wp--custom--weight--semibold);
+	font-size: var(--wp--preset--font-size--caption);
+	border-radius: .4rem;
+	padding: .2rem .5rem;
+}
+.motris-offer summary { cursor: pointer; text-align: center; padding: .5rem; }
+.motris-buy select, .motris-buy label { max-width: 100%; }
+.motris-buy input {
+	box-sizing: border-box;
+	width: 4.5rem;
+	min-height: 2.75rem;
+	padding: .5rem;
+	font: inherit;
+	text-align: center;
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: .5rem;
+	color: inherit;
+}
+.motris-buy button, .motris-more button, .motris-quick {
+	background: var(--wp--preset--color--blue);
+	color: var(--wp--preset--color--white);
+	padding: .65rem 1rem;
+	border: 0;
+	border-radius: .5rem;
+	cursor: pointer;
+}
+.motris-buy button {
+	background: var(--wp--preset--color--orange);
+	color: var(--wp--preset--color--navy);
+	font-weight: var(--wp--custom--weight--semibold);
+}
+.motris-buy button:hover { color: var(--wp--preset--color--white); }
+.motris-buy button:hover, .motris-more button:hover { background: var(--wp--preset--color--navy); }
+.motris-quick {
+	display: block;
+	margin-inline: auto;
+	color: var(--wp--preset--color--blue);
+	background: transparent;
+	text-decoration: underline;
+}
+.motris-card > button[data-motris-favorite] { margin-inline-end: .5rem; }
+.motris-card .sku { display: inline-block; max-width: 100%; }
+main [data-is-inherited] .wp-block-post-title { text-wrap: balance; }
+main [data-is-inherited] .wp-block-woocommerce-product-price + strong {
+	display: block;
+	text-align: center;
+	font-size: var(--wp--preset--font-size--detail);
+}
+main [data-is-inherited] .motris-buy button { min-width: 10rem; }
+.motris-preview {
+	width: min(32rem, 80vw);
+	max-height: 80vh;
+	border: none;
+	border-radius: 1rem;
+	color: var(--wp--preset--color--navy);
+}
+.motris-preview::backdrop { background: rgb(20 43 73 / .65); }
+.motris-preview img { max-width: 100%; height: auto; }
+.motris-preview .motris-specs { display: block; }
+.motris-preview form { text-align: end; }
+.motris-more { display: grid; justify-items: center; gap: .5rem; }

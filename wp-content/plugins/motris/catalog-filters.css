@@ -1,0 +1,56 @@
+main .motris-filters {
+  max-width: var(--wp--style--global--wide-size);
+  box-sizing: border-box;
+  background: var(--wp--preset--color--surface);
+  color: var(--wp--preset--color--navy);
+  padding: 1rem;
+  border-radius: .75rem;
+  overflow-wrap: anywhere;
+}
+.motris-filters summary, .motris-filters legend {
+  font-weight: var(--wp--custom--weight--bold);
+}
+.motris-filters summary, .motris-filters label, .motris-filters button {
+  cursor: pointer;
+}
+.motris-facets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.motris-facets fieldset {
+  min-width: 0;
+  border: none;
+  padding: .5rem;
+  background: white;
+  border-radius: .5rem;
+}
+.motris-facets label {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.5rem;
+}
+main .motris-facets input[type=number] {
+  min-width: 0;
+  flex: 1;
+  width: 0;
+  padding: .45rem;
+}
+.motris-facets label + label { margin-top: .5rem; }
+.motris-filters button {
+  border: none;
+  font: inherit;
+  min-height: 2.75rem;
+  background: transparent;
+  color: var(--wp--preset--color--blue);
+}
+.motris-filters button[type=submit] {
+  color: var(--wp--preset--color--white);
+  background: var(--wp--preset--color--blue);
+  padding: .5rem 1rem;
+  border-radius: .5rem;
+}
+.motris-filters output { display: inline-block; margin-top: .75rem; }
+.motris-filters[aria-busy=true] { opacity: .65; }

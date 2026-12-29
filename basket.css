@@ -1,0 +1,57 @@
+.motris-header [data-demo-count]:not([hidden]) {
+  display:inline-grid; place-items:center; min-width:1.5rem; height:1.5rem;
+  border-radius:2rem; background:#ffffff24; font-size:.875rem;
+}
+.demo-lists {
+  padding:clamp(.5rem, 2vw, 1.5rem) 0 1.5rem;
+  max-width:var(--wp--style--global--wide-size,80rem); margin:auto; min-width:0;
+  overflow-wrap:anywhere; box-sizing:border-box;
+}
+.demo-lists .demo-list-item {
+  display:flex; align-items:center; flex-wrap:wrap; gap:1rem;
+  padding:1rem 0; border-top:1px solid var(--wp--preset--color--border,#d6dfe5);
+}
+.demo-list-item > div:first-of-type { flex:1 1 15rem; min-width:0; }
+.demo-list-item small { display:block; margin-top:.25rem; }
+.demo-list-item > div:first-of-type a { font-weight:650; }
+.demo-list-item .demo-list-actions { display:flex; gap:.5rem; flex-wrap:wrap; }
+.demo-lists img { object-fit:contain; border-radius:.625rem; }
+.demo-lists strong { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.demo-lists input[type=number] {
+  width:4.5rem; padding:.5rem; font:inherit; border-radius:.5rem;
+  border:1px solid var(--wp--preset--color--border,#d6dfe5);
+}
+.demo-lists button {
+  font:inherit; font-size:.9375rem; cursor:pointer; background:white;
+  padding:.5rem .75rem; min-height:2.75rem; border-radius:.5rem;
+  border:1px solid var(--wp--preset--color--border,#d6dfe5);
+  color:var(--wp--preset--color--navy,#102538);
+}
+.demo-lists button:hover { text-decoration:underline; text-underline-offset:.2em; }
+.demo-lists button[data-demo-add], #motris-favorites .demo-lists button[data-demo-add] {
+  background:var(--wp--preset--color--orange,#ff8d27);
+  color:var(--wp--preset--color--navy,#102538); font-weight:700; border-color:transparent;
+}
+.demo-list-total {
+  text-align:right; padding:1.25rem; background:var(--wp--preset--color--surface,#f6f8fa);
+  border-radius:.75rem;
+}
+.demo-list-total strong { font-size:1.5rem; }
+.demo-list-total p { margin:.5rem 0 0; font-size:.9375rem; }
+.demo-lists .motris-compare-scroll { overflow:auto; max-width:100%; }
+.demo-lists .motris-compare-scroll table { width:100%; border-spacing:0; }
+.demo-lists .motris-compare-scroll :is(th,td) { padding:.75rem; text-align:left; }
+.demo-lists .motris-compare-scroll thead th {
+  color:white; background:var(--wp--preset--color--navy,#102538);
+}
+.demo-lists .motris-compare-scroll thead a { color:inherit; }
+.demo-lists .motris-compare-scroll td { min-width:12rem; }
+.demo-lists .motris-compare-scroll tbody th { min-width:6rem; }
+.demo-lists .motris-compare-scroll td button { margin:.25rem 0; }
+@media(max-width:36rem) {
+  .demo-lists .demo-list-item { gap:.75rem; }
+  .demo-list-item > div:first-of-type { flex:1 1 calc(100% - 6.5rem); }
+  .demo-list-item .demo-list-actions { width:100%; }
+  .demo-list-item .demo-list-actions button { flex:auto; }
+  .demo-list-item .amount { margin-left:auto; }
+}

@@ -1,0 +1,305 @@
+.woocommerce-Price-amount,
+.wc-block-formatted-money-amount {
+	font-variant-numeric: tabular-nums;
+}
+
+.single-product .wp-block-column .wc-block-components-product-price .amount:not(del > *),
+.single-product .summary .price .amount:not(del > *) {
+	font-family: var(--wp--preset--font-family--manrope);
+	font-size: var(--wp--preset--font-size--price);
+	font-weight: var(--wp--custom--weight--heavy);
+}
+
+.motris-card .sku,
+.motris-part-number,
+.product_meta .sku {
+	font-family: var(--wp--preset--font-family--inter);
+	font-size: var(--wp--preset--font-size--detail);
+	font-weight: var(--wp--custom--weight--medium);
+	text-transform: none;
+	user-select: all;
+	font-variant-numeric: slashed-zero tabular-nums;
+}
+
+.wc-block-product .wp-block-post-title a,
+.woocommerce ul.products li.product .woocommerce-loop-product__title {
+	font: var(--wp--custom--weight--semibold) var(--wp--preset--font-size--card-title)/var(--wp--custom--leading--title) var(--wp--preset--font-family--inter);
+}
+
+.wc-block-product .amount,
+.woocommerce ul.products .amount {
+	font: var(--wp--custom--weight--bold) var(--wp--preset--font-size--card-price)/var(--wp--custom--leading--price) var(--wp--preset--font-family--manrope);
+	font-variant-numeric: tabular-nums;
+}
+
+body :is(del, ins):has(> .woocommerce-Price-amount) {
+	white-space: nowrap;
+}
+
+body del:has(> .woocommerce-Price-amount) {
+	margin-inline-end: .625rem;
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--detail);
+	font-weight: var(--wp--custom--weight--medium);
+	opacity: 1;
+}
+
+body del > .woocommerce-Price-amount.amount {
+	font-size: inherit;
+	font-weight: inherit;
+}
+
+body ins:has(> .woocommerce-Price-amount) {
+	text-decoration: none;
+}
+
+body :focus-visible {
+	outline: 3px solid var(--wp--preset--color--blue);
+	outline-offset: 3px;
+}
+
+.wp-site-blocks:has(> footer.wp-block-template-part) {
+	display: flex;
+	flex-direction: column;
+	min-height: 100svh;
+}
+
+.wp-site-blocks > footer.wp-block-template-part {
+	margin-block-start: auto;
+}
+
+.wp-site-blocks > main {
+	padding-block-end: 2rem;
+}
+
+:where(header, footer).wp-block-template-part {
+	background: var(--wp--preset--color--navy);
+	color: var(--wp--preset--color--white);
+	padding: 1rem clamp(1rem, 4vw, 3rem);
+	margin-inline: calc(-1 * clamp(1rem, 4vw, 3rem));
+}
+
+:where(header, footer).wp-block-template-part :where(a:not(.wp-element-button)) {
+	color: inherit;
+}
+
+:where(header, footer).wp-block-template-part :focus-visible {
+	outline-color: var(--wp--preset--color--white);
+}
+
+nav, .wp-block-navigation {
+	font: var(--wp--custom--weight--medium) var(--wp--preset--font-size--body)/var(--wp--custom--leading--body) var(--wp--preset--font-family--inter);
+}
+
+input, select, textarea, .woocommerce .quantity .qty {
+	font: var(--wp--custom--weight--regular) var(--wp--preset--font-size--body)/var(--wp--custom--leading--body) var(--wp--preset--font-family--inter);
+}
+
+small, .woocommerce-breadcrumb, .wp-block-post-terms {
+	font-size: var(--wp--preset--font-size--caption);
+	color: var(--wp--preset--color--muted);
+}
+
+.woocommerce-product-attributes, .shop_table {
+	font-size: var(--wp--preset--font-size--detail);
+	border-color: var(--wp--preset--color--border);
+	font-variant-numeric: tabular-nums;
+}
+
+.woocommerce-product-attributes tr:nth-child(odd) {
+	background: var(--wp--preset--color--surface);
+}
+
+.motris-stock[class*="has-"] svg {
+	vertical-align: middle;
+	margin-inline-end: .25rem;
+}
+
+.motris-stock,
+.woocommerce div.product .stock {
+	font-size: var(--wp--preset--font-size--caption);
+	font-weight: var(--wp--custom--weight--medium);
+}
+
+.woocommerce div.product .stock {
+	color: var(--wp--preset--color--success);
+}
+
+.woocommerce div.product .available-on-backorder {
+	color: var(--wp--preset--color--warning);
+}
+
+.woocommerce div.product .out-of-stock, .woocommerce-error {
+	color: var(--wp--preset--color--error);
+}
+
+/* Use the storefront controls for native forms and WooCommerce blocks. */
+main button {
+	font: var(--wp--custom--weight--semibold) var(--wp--preset--font-size--body)/var(--wp--custom--leading--body) var(--wp--preset--font-family--inter);
+}
+
+main .wp-element-button,
+main .single_add_to_cart_button,
+main .wc-block-product .wc-block-components-product-button__button {
+	border-radius: .5rem;
+	min-height: 2.75rem;
+}
+
+/* WooCommerce sets the small preset on related product buttons with !important. */
+main .wc-block-product .wc-block-components-product-button__button.has-small-font-size {
+	font-size: var(--wp--preset--font-size--detail) !important;
+}
+
+main form[action="#tab-reviews"] {
+	display: flex;
+	align-items: end;
+	flex-wrap: wrap;
+	gap: 1rem;
+	padding: 1rem;
+	background: var(--wp--preset--color--surface);
+	border-radius: 1rem;
+}
+
+main form[action="#tab-reviews"] label {
+	flex: 1 1 12rem;
+	min-width: 0;
+}
+
+main form[action="#tab-reviews"] label:has([type=checkbox]) {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	min-height: 2.75rem;
+	flex: 0 0 auto;
+}
+
+main form[action="#tab-reviews"] :is(input:not([type]), select),
+main .motris-filters input[type=number],
+main form.cart .quantity input.qty {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 2.75rem;
+	padding: .5rem;
+	border: 1px solid var(--wp--preset--color--muted);
+	border-radius: .5rem;
+	background: var(--wp--preset--color--white);
+	color: var(--wp--preset--color--text);
+}
+
+main form.cart .quantity input.qty {
+	width: 5rem;
+}
+
+main form[action="#tab-reviews"] button {
+	background: var(--wp--preset--color--blue);
+	color: var(--wp--preset--color--white);
+	padding: .625rem 1.25rem;
+	border: none;
+	border-radius: .5rem;
+	cursor: pointer;
+}
+
+main .motris-display {
+	margin-block: 1rem;
+}
+
+main .wc-block-product:has(.motris-card) {
+	box-sizing: border-box;
+	padding: .75rem;
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: .75rem;
+	background: var(--wp--preset--color--white);
+	box-shadow: 0 .25rem .75rem rgb(20 43 73 / .05);
+}
+
+main .motris-card > :is(div, .motris-fit-badge):not(:empty) {
+	margin-block: .375rem;
+}
+
+main .motris-fit {
+	margin-block: .75rem;
+	border-radius: .5rem;
+	background: var(--wp--preset--color--white);
+	box-shadow: 0 .25rem .75rem rgb(20 43 73 / .08);
+}
+
+main a[href="#questions"] {
+	display: inline-block;
+	padding: .75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	main :is(.wp-element-button, .motris-buy button, .motris-click summary) {
+		transition: box-shadow .15s ease;
+	}
+	main :is(.wp-element-button, .motris-buy button, .motris-click summary):hover {
+		box-shadow: 0 .25rem .5rem rgb(20 43 73 / .2);
+	}
+}
+
+.motris-directory {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+	list-style: none;
+	gap: .75rem;
+	padding: 0;
+}
+
+.motris-directory a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: .5rem;
+	min-height: 3rem;
+	height: 100%;
+	box-sizing: border-box;
+	padding: .875rem 1rem;
+	border-radius: .75rem;
+	background: var(--wp--preset--color--surface);
+	color: var(--wp--preset--color--navy);
+	text-decoration: none;
+	font-weight: var(--wp--custom--weight--semibold);
+	overflow-wrap: anywhere;
+}
+
+.motris-directory a::after {
+	content: "";
+	width: .4rem;
+	height: .4rem;
+	flex: none;
+	border: solid var(--wp--preset--color--blue);
+	border-width: 2px 2px 0 0;
+	transform: rotate(45deg);
+}
+
+.motris-directory a:is(:hover, :focus-visible) {
+	color: var(--wp--preset--color--blue);
+	text-decoration: underline;
+}
+
+.entry-content form:has(:is([name="guest_id"], [name="gift_nonce"], [name="off"])) {
+	display: grid;
+	gap: 1rem;
+	box-sizing: border-box;
+	padding: clamp(1rem, 3vw, 2rem);
+	max-width: 36rem;
+	border-radius: 1rem;
+	background: var(--wp--preset--color--surface);
+}
+
+.entry-content form:has(:is([name="guest_id"], [name="gift_nonce"], [name="off"])) :is(input, select, textarea, button) {
+	display: block;
+	width: 100%;
+	min-height: 2.75rem;
+	box-sizing: border-box;
+	padding: .625rem .75rem;
+	border: 1px solid var(--wp--preset--color--muted);
+	border-radius: .5rem;
+}
+
+.entry-content form:has(:is([name="guest_id"], [name="gift_nonce"], [name="off"])) button {
+	cursor: pointer;
+	background: var(--wp--preset--color--orange);
+	color: var(--wp--preset--color--navy);
+	border: none;
+}

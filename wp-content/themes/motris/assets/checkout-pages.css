@@ -1,0 +1,169 @@
+/* Native MOTRIS forms and the classic WooCommerce fields share the same sizing. */
+main :is(#motris-basket, #motris-auth, #support, .motris-step, .woocommerce-form-login)
+	:is(input:not([type=checkbox], [type=radio], [type=hidden], [type=submit]), select, textarea) {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 2.875rem;
+	padding: .625rem .75rem;
+	font: inherit;
+	color: var(--wp--preset--color--text);
+	background: white;
+	border: 1px solid var(--wp--preset--color--muted);
+	border-radius: .5rem;
+}
+
+main :is(#motris-basket, #motris-auth, #support) label > :is(input:not([type=hidden], [type=checkbox], [type=radio]), select, textarea) {
+	display: block;
+	margin-top: .375rem;
+}
+
+main :is(#motris-basket, #motris-auth, #support) button:not(.wp-element-button) {
+	min-height: 2.75rem;
+	padding: .5rem 1rem;
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: .5rem;
+	color: var(--wp--preset--color--navy);
+	background: var(--wp--preset--color--surface);
+	cursor: pointer;
+}
+
+main :is(#motris-basket, #motris-auth, #support) button:not(.wp-element-button):hover {
+	border-color: var(--wp--preset--color--blue);
+}
+
+main #motris-auth button[name=motris_auth]:is([value=send], [value=confirm], [value=claim]) {
+	background: var(--wp--preset--color--orange);
+	border-color: transparent;
+}
+
+main #motris-auth, main .woocommerce form.woocommerce-form-login {
+	box-sizing: border-box;
+	margin: 0;
+	padding: clamp(1rem, 2vw, 1.5rem);
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: 1rem;
+}
+
+#motris-auth h2, .woocommerce:has(> #motris-auth) > h2 {
+	font-size: 1.5rem;
+	margin-top: 0;
+}
+
+#motris-auth > p, .motris-step .optional {
+	color: var(--wp--preset--color--muted);
+	font-size: .875rem;
+}
+
+.woocommerce:has(> #motris-auth) {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1rem;
+}
+
+#motris-auth + p { margin: 0; }
+.woocommerce-MyAccount-content #motris-auth { margin-top: 1.5rem; }
+.woocommerce-MyAccount-content #motris-auth details { margin-block: 1rem; }
+.woocommerce-MyAccount-content #support form { display: grid; gap: .75rem; justify-items: start; }
+.woocommerce-MyAccount-content #support form label { width: 100%; }
+
+main .motris-account {
+	box-sizing: border-box;
+	padding: .75rem 1rem;
+	border-radius: 1rem;
+	background: var(--wp--preset--color--surface);
+}
+main .motris-account div { border-color: var(--wp--preset--color--border); }
+main :is(.motris-account, .motris-summary) a:not(:hover) { text-decoration: none; }
+main .motris-account a { color: var(--wp--preset--color--navy); }
+main .motris-account a:hover { color: var(--wp--preset--color--blue); }
+main .motris-summary article { border-color: var(--wp--preset--color--border); }
+main .motris-summary h2 a { color: var(--wp--preset--color--navy); }
+main .motris-summary article:has(> div) { grid-column: 1 / -1; }
+main .motris-summary article > div {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: .75rem;
+	align-items: center;
+	border-bottom: 1px solid var(--wp--preset--color--border);
+	padding-block: .625rem;
+}
+main .motris-summary article > div:last-child { border: none; padding-bottom: 0; }
+main .motris-summary button {
+	cursor: pointer;
+	background: var(--wp--preset--color--surface);
+	color: var(--wp--preset--color--muted);
+	border: none;
+	border-radius: .5rem;
+	padding: .625rem;
+	font-size: .875rem;
+}
+main .motris-summary button:hover { color: var(--wp--preset--color--blue); }
+main .woocommerce-MyAccount-content summary { cursor: pointer; }
+main .woocommerce-MyAccount-content :is(section, #support) > h2 { font-size: 1.5rem; }
+main .woocommerce-MyAccount-content #motris-vehicle input {
+	border: 1px solid var(--wp--preset--color--muted);
+}
+@media (min-width: 75rem) {
+	main .motris-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	main .motris-summary article:has(> div) { grid-column: span 2; }
+	main .motris-summary article:first-child { grid-column: span 2; background: var(--wp--preset--color--surface); }
+}
+@media (max-width: 900px) {
+	main .woocommerce .motris-account { margin-bottom: 1rem; }
+}
+.woocommerce:has(> #motris-auth) > #support { order: 1; }
+#support summary, #motris-basket summary { cursor: pointer; color: var(--wp--preset--color--blue); }
+
+@media (min-width: 56rem) {
+	.woocommerce:has(> #motris-auth):has(> .woocommerce-form-login) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: 2rem;
+		align-items: start;
+	}
+
+	.woocommerce:has(> #motris-auth) > :is(#support, .woocommerce-notices-wrapper) { grid-column: 1 / -1; }
+	.woocommerce:has(> #motris-auth) > .woocommerce-notices-wrapper { grid-row: 1; }
+	.woocommerce:has(> .woocommerce-form-login) > #motris-auth { grid-area: 2 / 1 / 4; }
+	.woocommerce:has(> #motris-auth):has(> .woocommerce-form-login) > h2 { grid-area: 2 / 2; margin-bottom: 0; }
+	.woocommerce:has(> #motris-auth) > .woocommerce-form-login { grid-area: 3 / 2; }
+}
+
+main #motris-cart input[type=number] { width: 5rem; }
+#motris-cart input[type=checkbox] { width: 1.25rem; height: 1.25rem; }
+#motris-cart article a { font-weight: 600; }
+#motris-cart article .amount, #motris-cart > p:has(+ [name=proceed]), .motris-total {
+	font-size: 1.25rem;
+	font-weight: 700;
+}
+
+#motris-cart > label, #motris-basket details { max-width: 32rem; }
+#motris-cart > label:has([name=city], [name=postcode]) {
+	display: inline-block;
+	width: min(100%, 15.5rem);
+}
+#motris-cart > label:has([name=city]) { margin-right: .625rem; }
+
+main #motris-cart button[name=proceed] { padding-inline: 1.25rem; }
+#motris-basket details { margin-top: 1.5rem; }
+
+main:has(form.checkout .motris-step) > :is(.wp-block-post-title, .entry-content) {
+	max-width: 56rem;
+}
+
+main .motris-step summary { font-size: 1.125rem; }
+main .woocommerce form .motris-step .form-row label { line-height: 1.5; }
+main .motris-step .woocommerce-input-wrapper { display: block; margin-top: .375rem; }
+main .motris-step input::placeholder { text-overflow: ellipsis; }
+
+@media (max-width: 40rem) {
+	main .woocommerce form .motris-step :is(.form-row-first, .form-row-last) {
+		float: none;
+		width: 100%;
+	}
+
+	#motris-cart > label:has([name=city], [name=postcode]), #motris-cart > button,
+	#motris-cart article button, #motris-auth button { width: 100%; }
+	#motris-cart > label:has([name=city]) { margin-right: 0; }
+	#motris-cart article button { margin-block: 0; }
+	#motris-cart article .amount { margin-left: auto; }
+}

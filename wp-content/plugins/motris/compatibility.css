@@ -1,0 +1,55 @@
+.motris-fit-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: .375rem;
+	font: var(--wp--custom--weight--semibold) var(--wp--preset--font-size--caption)/1.45 var(--wp--preset--font-family--inter);
+	color: var(--wp--preset--color--warning);
+}
+.motris-fit-badge svg { flex: none; }
+.motris-fit-badge[data-status="fit"] { color: var(--wp--preset--color--success); }
+.motris-fit-badge[data-status="incompatible"] { color: var(--wp--preset--color--error); }
+.motris-fit-badge:not([data-status="fit"]) .fit,
+.motris-fit-badge:not([data-status="incompatible"]) .incompatible,
+.motris-fit-badge:is([data-status="fit"], [data-status="incompatible"]) .check { display: none; }
+.motris-fit {
+	background: var(--wp--preset--color--surface);
+	border-inline-start: 4px solid var(--wp--preset--color--warning);
+	padding: 1rem;
+	overflow-wrap: anywhere;
+}
+.motris-fit-fit { border-color: var(--wp--preset--color--success); }
+.motris-fit-incompatible { border-color: var(--wp--preset--color--error); }
+.motris-fit a { display: block; margin-top: .5rem; }
+.single-product form.cart:has(.motris-confirm) { flex-wrap: wrap; }
+.motris-confirm {
+	display: block;
+	flex-basis: 100%;
+	color: var(--wp--preset--color--error);
+	margin-block: .75rem;
+	cursor: pointer;
+}
+.motris-equivalents { overflow-wrap: anywhere; }
+.motris-equivalents ul {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+	gap: .75rem;
+	list-style: none;
+	padding: 0;
+}
+.motris-equivalents .motris-fit a { margin: 0; font-weight: var(--wp--custom--weight--bold); }
+
+.motris-details { overflow-wrap: anywhere; font-size: var(--wp--preset--font-size--detail); }
+.motris-details details { border-bottom: 1px solid currentColor; }
+.motris-details summary { cursor: pointer; padding-block: .7rem; font-weight: var(--wp--custom--weight--semibold); }
+.motris-details li { margin-block: .5rem; }
+.motris-share input { box-sizing: border-box; width: 100%; margin-block: .5rem; padding: .5rem; }
+.motris-click input:not([type=checkbox]), .motris-click textarea {
+	display: block; box-sizing: border-box; width: 100%; padding: .55rem;
+}
+.motris-click summary {
+	background: var(--wp--preset--color--orange);
+	color: var(--wp--preset--color--navy);
+	padding-inline: 1rem;
+	border-radius: .5rem;
+	font-weight: var(--wp--custom--weight--semibold);
+}

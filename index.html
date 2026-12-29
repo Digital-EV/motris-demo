@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ru-RU">
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOTRIS — Демонстрационный магазин автозапчастей</title>
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+
+</style>
+<link rel="stylesheet" id="woocommerce-blocktheme-css" href="/motris-demo/wp-content/plugins/woocommerce/assets/css/woocommerce-blocktheme.css" media="all">
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #FFFFFF;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--navy: #142B49;--wp--preset--color--blue: #2457A7;--wp--preset--color--orange: #FF7A00;--wp--preset--color--surface: #F5F7FA;--wp--preset--color--text: #1B2533;--wp--preset--color--muted: #58677A;--wp--preset--color--border: #DFE5EC;--wp--preset--color--success: #15803D;--wp--preset--color--warning: #A16207;--wp--preset--color--error: #C62828;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--font-size--caption: .875rem;--wp--preset--font-size--detail: .9375rem;--wp--preset--font-size--body: 1rem;--wp--preset--font-size--card-title: 1.0625rem;--wp--preset--font-size--card-price: 1.4375rem;--wp--preset--font-size--brand: 1.5rem;--wp--preset--font-size--price: clamp(1.875rem, 1.75rem + .6vw, 2.25rem);--wp--preset--font-size--error-code: clamp(4rem, 10vw, 8rem);--wp--preset--font-family--inter: Inter, system-ui, sans-serif;--wp--preset--font-family--manrope: Manrope, system-ui, sans-serif;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);--wp--custom--weight--regular: 400;--wp--custom--weight--medium: 500;--wp--custom--weight--semibold: 600;--wp--custom--weight--bold: 700;--wp--custom--weight--heavy: 800;--wp--custom--leading--body: 1.5;--wp--custom--leading--title: 1.4;--wp--custom--leading--price: 1.3;--wp--custom--leading--compact: 1;--wp--custom--leading--breadcrumbs: 1.8;}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:root { --wp--style--global--content-size: 72rem;--wp--style--global--wide-size: 84rem; }:where(body) { margin: 0; }.wp-site-blocks > .alignleft { float: left; margin-right: 2em; }.wp-site-blocks > .alignright { float: right; margin-left: 2em; }.wp-site-blocks > .aligncenter { justify-content: center; margin-left: auto; margin-right: auto; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}.is-layout-flow > .alignleft{float: left;margin-left: 0;margin-right: 2em;}.is-layout-flow > .alignright{float: right;margin-left: 2em;margin-right: 0;}.is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignleft{float: left;margin-left: 0;margin-right: 2em;}.is-layout-constrained > .alignright{float: right;margin-left: 2em;margin-right: 0;}.is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{background-color: var(--wp--preset--color--white);color: var(--wp--preset--color--text);font-family: var(--wp--preset--font-family--inter);font-size: var(--wp--preset--font-size--body);line-height: var(--wp--custom--leading--body);padding-top: 0;padding-right: clamp(1rem, 4vw, 3rem);padding-bottom: 0;padding-left: clamp(1rem, 4vw, 3rem);}a:where(:not(.wp-element-button)){color: var(--wp--preset--color--blue);}h1, h2, h3, h4, h5, h6{font-family: var(--wp--preset--font-family--manrope);font-weight: var(--wp--custom--weight--bold);line-height: 1.2;}h1{font-size: clamp(1.75rem, 1.5rem + 1.25vw, 2.5rem);font-weight: var(--wp--custom--weight--heavy);}h2{font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);}h3{font-size: clamp(1.25rem, 1rem + .65vw, 1.5rem);}h4{font-size: clamp(1.125rem, 1rem + .3vw, 1.25rem);font-weight: var(--wp--custom--weight--semibold);}:root :where(.wp-element-button, .wp-block-button__link){background-color: var(--wp--preset--color--orange);border-width: 0;color: var(--wp--preset--color--navy);font-family: var(--wp--preset--font-family--inter);font-size: var(--wp--preset--font-size--body);font-style: inherit;font-weight: var(--wp--custom--weight--semibold);letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-navy-color{color: var(--wp--preset--color--navy) !important;}.has-blue-color{color: var(--wp--preset--color--blue) !important;}.has-orange-color{color: var(--wp--preset--color--orange) !important;}.has-surface-color{color: var(--wp--preset--color--surface) !important;}.has-text-color{color: var(--wp--preset--color--text) !important;}.has-muted-color{color: var(--wp--preset--color--muted) !important;}.has-border-color{color: var(--wp--preset--color--border) !important;}.has-success-color{color: var(--wp--preset--color--success) !important;}.has-warning-color{color: var(--wp--preset--color--warning) !important;}.has-error-color{color: var(--wp--preset--color--error) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-navy-background-color{background-color: var(--wp--preset--color--navy) !important;}.has-blue-background-color{background-color: var(--wp--preset--color--blue) !important;}.has-orange-background-color{background-color: var(--wp--preset--color--orange) !important;}.has-surface-background-color{background-color: var(--wp--preset--color--surface) !important;}.has-text-background-color{background-color: var(--wp--preset--color--text) !important;}.has-muted-background-color{background-color: var(--wp--preset--color--muted) !important;}.has-border-background-color{background-color: var(--wp--preset--color--border) !important;}.has-success-background-color{background-color: var(--wp--preset--color--success) !important;}.has-warning-background-color{background-color: var(--wp--preset--color--warning) !important;}.has-error-background-color{background-color: var(--wp--preset--color--error) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-navy-border-color{border-color: var(--wp--preset--color--navy) !important;}.has-blue-border-color{border-color: var(--wp--preset--color--blue) !important;}.has-orange-border-color{border-color: var(--wp--preset--color--orange) !important;}.has-surface-border-color{border-color: var(--wp--preset--color--surface) !important;}.has-text-border-color{border-color: var(--wp--preset--color--text) !important;}.has-muted-border-color{border-color: var(--wp--preset--color--muted) !important;}.has-border-border-color{border-color: var(--wp--preset--color--border) !important;}.has-success-border-color{border-color: var(--wp--preset--color--success) !important;}.has-warning-border-color{border-color: var(--wp--preset--color--warning) !important;}.has-error-border-color{border-color: var(--wp--preset--color--error) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-caption-font-size{font-size: var(--wp--preset--font-size--caption) !important;}.has-detail-font-size{font-size: var(--wp--preset--font-size--detail) !important;}.has-body-font-size{font-size: var(--wp--preset--font-size--body) !important;}.has-card-title-font-size{font-size: var(--wp--preset--font-size--card-title) !important;}.has-card-price-font-size{font-size: var(--wp--preset--font-size--card-price) !important;}.has-brand-font-size{font-size: var(--wp--preset--font-size--brand) !important;}.has-price-font-size{font-size: var(--wp--preset--font-size--price) !important;}.has-error-code-font-size{font-size: var(--wp--preset--font-size--error-code) !important;}.has-inter-font-family{font-family: var(--wp--preset--font-family--inter) !important;}.has-manrope-font-family{font-family: var(--wp--preset--font-family--manrope) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}body { overflow-wrap: anywhere; }
+
+</style>
+<style id="wp-block-template-skip-link-inline-css">
+/*! This file is auto-generated */
+.skip-link.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute!important;width:1px;word-wrap:normal!important;word-break:normal!important}.skip-link.screen-reader-text:focus{background-color:#eee;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}
+
+</style>
+<link rel="stylesheet" id="motris-vin-css" href="/motris-demo/wp-content/plugins/motris/vin.css" media="all">
+<link rel="stylesheet" id="motris-favorites-css" href="/motris-demo/wp-content/plugins/motris/favorites.css" media="all">
+<link rel="stylesheet" id="motris-fit-css" href="/motris-demo/wp-content/plugins/motris/compatibility.css" media="all">
+<link rel="stylesheet" id="motris-compare-css" href="/motris-demo/wp-content/plugins/motris/compare.css" media="all">
+<link rel="stylesheet" id="motris-cart-css" href="/motris-demo/wp-content/plugins/motris/cart.css" media="all">
+<link rel="stylesheet" id="woocommerce-layout-css" href="/motris-demo/wp-content/plugins/woocommerce/assets/css/woocommerce-layout.css" media="all">
+<link rel="stylesheet" id="woocommerce-smallscreen-css" href="/motris-demo/wp-content/plugins/woocommerce/assets/css/woocommerce-smallscreen.css" media="only screen and (max-width: 768px)">
+<link rel="stylesheet" id="woocommerce-general-css" href="/motris-demo/wp-content/plugins/woocommerce/assets/css/woocommerce.css" media="all">
+<style id="woocommerce-inline-inline-css">
+.woocommerce form .form-row .required { visibility: visible; }
+
+</style>
+<link rel="stylesheet" id="motris-base-css" href="/motris-demo/wp-content/themes/motris/assets/base.css" media="all">
+<link rel="stylesheet" id="motris-footer-css" href="/motris-demo/wp-content/themes/motris/assets/footer.css" media="all">
+<link rel="stylesheet" id="motris-header-css" href="/motris-demo/wp-content/themes/motris/assets/header.css" media="all">
+<link rel="stylesheet" id="motris-search-css" href="/motris-demo/wp-content/themes/motris/assets/search.css" media="all">
+<link rel="stylesheet" id="motris-storefront-css" href="/motris-demo/wp-content/themes/motris/assets/storefront.css" media="all">
+<link rel="stylesheet" id="motris-categories-css" href="/motris-demo/wp-content/themes/motris/assets/categories.css" media="all">
+<link rel="stylesheet" id="motris-products-css" href="/motris-demo/wp-content/themes/motris/assets/store-products.css" media="all">
+<style class="wp-fonts-local">
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url('/motris-demo/wp-content/themes/motris/assets/fonts/inter/inter-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url('/motris-demo/wp-content/themes/motris/assets/fonts/inter/inter-latin-ext-wght-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url('/motris-demo/wp-content/themes/motris/assets/fonts/inter/inter-cyrillic-wght-normal.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url('/motris-demo/wp-content/themes/motris/assets/fonts/manrope/manrope-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url('/motris-demo/wp-content/themes/motris/assets/fonts/manrope/manrope-latin-ext-wght-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url('/motris-demo/wp-content/themes/motris/assets/fonts/manrope/manrope-cyrillic-wght-normal.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+</style>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="/motris-demo/demo.css"><link rel="stylesheet" href="/motris-demo/basket.css"></head>
+
+<body class="home wp-singular page-template-default page page-id-14 wp-embed-responsive wp-theme-motris theme-motris woocommerce-uses-block-theme woocommerce-block-theme-has-button-styles woocommerce-no-js">
+
+<a class="skip-link screen-reader-text" id="wp-skip-link" href="#wp--skip-link--target">Перейти к содержимому</a><div class="wp-site-blocks"><header class="wp-block-template-part">
+<div class="motris-header">
+<div class="motris-control"><a class="motris-logo" href="/motris-demo/"><img decoding="async" src="/motris-demo/wp-content/themes/motris/assets/motris.svg" width="481" height="100" alt="MOTRIS — Главная"></a></div>
+<div class="motris-search-slot">
+<form class="motris-search" role="search" autocomplete="off"><input type="search" autocomplete="off" name="s" aria-label="Поиск запчастей" placeholder="Поиск запчастей" value="" required><input type="hidden" name="post_type" value="product"><button type="submit"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>Найти</button>
+<section class="motris-suggestions" aria-label="Подсказки поиска" aria-live="polite" hidden></section>
+</form>
+</div>
+<div class="motris-control"><button type="button" class="motris-menu-toggle" aria-expanded="false" aria-controls="motris-menu" hidden><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"></path><path d="M5 5l14 14M5 19L19 5"></path></svg>Меню</button></div>
+<div id="motris-menu"><a class="motris-action motris-catalog" href="/motris-demo/catalog/"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"></path></svg><span>Каталог</span></a><a class="motris-action" href="/motris-demo/account/"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="7" r="4"></circle><path d="M4 21v-1a8 6 0 0 1 16 0v1"></path></svg><span>Личный кабинет</span></a><a class="motris-action" href="/motris-demo/cart/"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M2 3h3l2.4 12h11.4L21 7H6"></path><circle cx="9" cy="20" r="1.2"></circle><circle cx="18" cy="20" r="1.2"></circle></svg><span>Корзина</span></a><a class="motris-action" href="/motris-demo/favorites/">Избранное <span data-favorite-count>0</span></a><a class="motris-action" href="/motris-demo/compare/">Сравнение <span data-compare-count>0</span></a>
+<nav class="menu-motris-demo-header-container" aria-label="Основное меню">
+<ul id="menu-motris-demo-header" class="motris-header-menu">
+<li id="menu-item-50" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-50"><a href="/motris-demo/vehicles/">Автомобили</a></li>
+<li id="menu-item-51" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-51"><a href="/motris-demo/brands/">Бренды</a></li>
+<li id="menu-item-52" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-52"><a href="/motris-demo/help/">Помощь в подборе</a></li>
+</ul>
+</nav></div>
+</div>
+
+</header>
+	<main id="wp--skip-link--target" class="motris-store">
+		<section class="motris-hero">
+			<div>
+				<h1>Запчасти для Kia Rio и Hyundai Solaris</h1>
+									<p>Оригиналы и аналоги, масла и расходники с доставкой по Москве и Московской области. Демонстрационный каталог.</p>
+								<div class="motris-hero-actions">
+											<a class="wp-element-button" href="/motris-demo/catalog/">В каталог</a>
+										<a href="#motris-vehicle" hidden>Подбор по автомобилю</a><a href="#vin-request">Подбор по VIN</a>				</div>
+			</div>
+							<img width="1024" height="436" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-0-1024x436.jpg" class="attachment-large size-large wp-post-image" alt="" decoding="async" fetchpriority="high" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-0-1024x436.jpg 1024w, /motris-demo/wp-content/uploads/2026/12/motris-demo-0-300x128.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-0-768x327.jpg 768w, /motris-demo/wp-content/uploads/2026/12/motris-demo-0-1536x653.jpg 1536w, /motris-demo/wp-content/uploads/2026/12/motris-demo-0-600x255.jpg 600w, /motris-demo/wp-content/uploads/2026/12/motris-demo-0.jpg 1923w" sizes="(max-width: 1024px) 100vw, 1024px">					</section>
+			<section id="motris-vehicle" tabindex="-1" hidden>
+		<h2>Подбор по автомобилю</h2>
+		<form data-selection="[]" data-vehicles='[{"make":"Hyundai","model":"Solaris","generation":"II","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},{"make":"Hyundai","model":"Solaris","generation":"II","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},{"make":"Kia","model":"Rio","generation":"IV","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},{"make":"Kia","model":"Rio","generation":"IV","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"}]' autocomplete="off" id="vehicle-picker">
+			<div>
+									<label>Марка						<select name="make"></select>
+					</label>
+									<label>Модель						<select name="model"></select>
+					</label>
+									<label>Поколение						<select name="generation"></select>
+					</label>
+									<label>Год выпуска						<select name="year"></select>
+					</label>
+									<label>Тип кузова						<select name="body"></select>
+					</label>
+									<label>Двигатель						<select name="engine"></select>
+					</label>
+									<label>Коробка передач						<select name="transmission"></select>
+					</label>
+							</div>
+			<button class="wp-element-button">Применить</button>
+			<button type="button" class="wp-element-button">Очистить</button>
+		</form>
+		<output></output>
+							<div id="motris-garage">
+				<h3>Мой гараж</h3>
+				<p>Для сохранения выберите марку и модель выше. Автомобили доступны всем, кто пользуется этим браузером.</p>
+				<div class="garage-list"></div>
+								<div class="garage-actions" hidden>
+					<button type="button" class="wp-element-button" data-primary>Сделать основной</button>
+					<button type="button" class="wp-element-button" data-edit>Изменить</button>
+										<button type="button" class="wp-element-button" data-delete>Удалить</button>
+				</div>
+				<form autocomplete="off">
+					<label>Название автомобиля
+						<input maxlength="60" placeholder="Например, семейная">
+					</label>
+										<button class="wp-element-button">Добавить в гараж</button>
+					<button type="button" class="wp-element-button" hidden>Отмена</button>
+				</form>
+				<div role="status"></div>
+				</div>
+			</section>
+		<section id="vin-request" tabindex="-1">
+		<h2>Подбор по VIN</h2>
+		<p>В демоверсии отправка заявок отключена. Не вводите личные данные.</p>
+		<form autocomplete="off" data-demo-form="">
+						<label>Имя *<input required autocomplete="name" maxlength="100" disabled></label>
+			<label>Телефон *<input required type="tel" autocomplete="tel" maxlength="30" disabled></label>
+			<label>VIN-код * (17 символов)<input required maxlength="17" autocomplete="off" disabled></label>
+			<label>Марка и модель<input maxlength="100" disabled></label>
+			<label>Год выпуска<input inputmode="numeric" maxlength="4" disabled></label>
+			<label>Способ связи<input maxlength="100" disabled></label>
+			<label>Описание запчастей *<textarea required rows="3" maxlength="2000" disabled></textarea></label>
+			<label>Фотография (JPEG или PNG до 2 МБ)<input type="file" accept="image/jpeg,image/png" disabled></label>
+			<label><input type="checkbox" name="consent" value="1" required> Тестовая форма. Согласен на обработку персональных данных для подбора запчастей. Используйте только вымышленные данные. *</label>
+			<button class="wp-element-button" type="submit" aria-disabled="true" title="В демоверсии отправка отключена">Отправить заявку</button>
+		</form>
+	</section>
+		<section class="motris-categories" aria-labelledby="motris-categories-title">
+		<h2 id="motris-categories-title">Категории запчастей</h2>
+			<ul>
+					<li>
+				<a href="/motris-demo/category/batteries/">
+					<img width="150" height="150" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-15-150x150.jpg" class="attachment-thumbnail size-thumbnail" alt="" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-15-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-15-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-15-100x100.jpg 100w, /motris-demo/wp-content/uploads/2026/12/motris-demo-15.jpg 313w" sizes="(max-width: 150px) 100vw, 150px">Аккумуляторы				</a>
+							</li>
+					<li>
+				<a href="/motris-demo/category/shock-absorbers/">
+					<img width="150" height="150" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-11-150x150.jpg" class="attachment-thumbnail size-thumbnail" alt="" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-11-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-11-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-11-100x100.jpg 100w, /motris-demo/wp-content/uploads/2026/12/motris-demo-11.jpg 313w" sizes="(max-width: 150px) 100vw, 150px">Амортизаторы				</a>
+							</li>
+					<li>
+				<a href="/motris-demo/category/air-filters/">
+					<img width="150" height="150" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-9-150x150.jpg" class="attachment-thumbnail size-thumbnail" alt="" decoding="async" loading="lazy" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-9-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-9-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-9-100x100.jpg 100w, /motris-demo/wp-content/uploads/2026/12/motris-demo-9.jpg 313w" sizes="auto, (max-width: 150px) 100vw, 150px">Воздушные фильтры				</a>
+							</li>
+					<li>
+				<a href="/motris-demo/category/oil-filters/">
+					<img width="150" height="150" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-1-150x150.jpg" class="attachment-thumbnail size-thumbnail" alt="" decoding="async" loading="lazy" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-1-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-1-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-1-100x100.jpg 100w, /motris-demo/wp-content/uploads/2026/12/motris-demo-1.jpg 313w" sizes="auto, (max-width: 150px) 100vw, 150px">Масляные фильтры				</a>
+							</li>
+					<li>
+				<a href="/motris-demo/category/engine-oil/">
+					<img width="150" height="150" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-7-150x150.jpg" class="attachment-thumbnail size-thumbnail" alt="" decoding="async" loading="lazy" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-7-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-7-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-7-100x100.jpg 100w, /motris-demo/wp-content/uploads/2026/12/motris-demo-7.jpg 313w" sizes="auto, (max-width: 150px) 100vw, 150px">Моторные масла				</a>
+							</li>
+					<li>
+				<a href="/motris-demo/category/spark-plugs/">
+					<img width="150" height="150" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-5-150x150.jpg" class="attachment-thumbnail size-thumbnail" alt="" decoding="async" loading="lazy" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-5-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-5-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-5-100x100.jpg 100w, /motris-demo/wp-content/uploads/2026/12/motris-demo-5.jpg 313w" sizes="auto, (max-width: 150px) 100vw, 150px">Свечи зажигания				</a>
+							</li>
+					<li>
+				<a href="/motris-demo/category/motris-service/">
+					<img width="150" height="150" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-1-150x150.jpg" class="attachment-thumbnail size-thumbnail" alt="" decoding="async" loading="lazy" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-1-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-1-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-1-100x100.jpg 100w, /motris-demo/wp-content/uploads/2026/12/motris-demo-1.jpg 313w" sizes="auto, (max-width: 150px) 100vw, 150px">Товары для ТО				</a>
+							</li>
+					<li>
+				<a href="/motris-demo/category/brake-discs/">
+					<img width="150" height="150" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-3-150x150.jpg" class="attachment-thumbnail size-thumbnail" alt="" decoding="async" loading="lazy" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-3-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-3-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-3-100x100.jpg 100w, /motris-demo/wp-content/uploads/2026/12/motris-demo-3.jpg 313w" sizes="auto, (max-width: 150px) 100vw, 150px">Тормозные диски				</a>
+							</li>
+					<li>
+				<a href="/motris-demo/category/brake-pads/">
+					<img width="150" height="150" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-13-150x150.jpg" class="attachment-thumbnail size-thumbnail" alt="" decoding="async" loading="lazy" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-13-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-13-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-13-100x100.jpg 100w, /motris-demo/wp-content/uploads/2026/12/motris-demo-13.jpg 313w" sizes="auto, (max-width: 150px) 100vw, 150px">Тормозные колодки				</a>
+							</li>
+			</ul>
+		</section>
+		<section class="motris-advantages" aria-labelledby="motris-advantages-title">
+		<h2 id="motris-advantages-title">Преимущества MOTRIS</h2>
+		<ul>
+							<li>
+					<svg aria-hidden="true" focusable="false" width="32" height="32" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6"></path>
+					</svg>
+					<span>Поиск по артикулу</span>
+				</li>
+							<li>
+					<svg aria-hidden="true" focusable="false" width="32" height="32" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M3 4h18v13H9l-6 4ZM7 9h10M7 13h6"></path>
+					</svg>
+					<span>Подбор по VIN</span>
+				</li>
+							<li>
+					<svg aria-hidden="true" focusable="false" width="32" height="32" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10M8 5l9 5"></path>
+					</svg>
+					<span>Выбор времени самовывоза</span>
+				</li>
+					</ul>
+	</section>
+		<section class="motris-products" aria-labelledby="motris-products-1">
+		<h2 id="motris-products-1">Выбранные товары</h2>
+		<ul>
+							<li>
+																<img alt="" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" height="300" loading="lazy" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-2-300x300.jpg" width="300">										<h3><a href="/motris-demo/product/demo-02/">Масляный фильтр для Hyundai Solaris II</a></h3>
+											<span class="motris-sku">Артикул <bdi>DEMO-02</bdi></span>
+																<span><span class="woocommerce-Price-amount amount">760 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></span>
+																<span class="motris-stock motris-stock-instock">
+		<svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>		В наличии 12 шт.	</span>
+						<span data-fitment='{"matches":[{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"}],"universal":false,"inStock":true}'><span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Проверьте применяемость</span></span>				</li>
+							<li>
+																<img alt="" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" height="300" loading="lazy" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-3-300x300.jpg" width="300">										<h3><a href="/motris-demo/product/demo-03/">Тормозной диск передний для Kia Rio IV</a></h3>
+											<span class="motris-sku">Артикул <bdi>DEMO-03</bdi></span>
+																<span><span class="woocommerce-Price-amount amount">3 890 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></span>
+																<span class="motris-stock motris-stock-instock">
+		<svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>		В наличии 19 шт.	</span>
+						<span data-fitment='{"matches":[{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"}],"universal":false,"inStock":true}'><span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Проверьте применяемость</span></span>				</li>
+							<li>
+																<img alt="" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" height="300" loading="lazy" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-8-300x300.jpg" width="300">										<h3><a href="/motris-demo/product/demo-08/">Моторное масло 5W-20, синтетическое, 1 л</a></h3>
+											<span class="motris-sku">Артикул <bdi>DEMO-08</bdi></span>
+																<span><span class="woocommerce-Price-amount amount">1 090 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></span>
+																<span class="motris-stock motris-stock-instock">
+		<svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>		В наличии 25 шт.	</span>
+						<span data-fitment='{"matches":[{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"}],"universal":false,"inStock":true}'><span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Проверьте применяемость</span></span>				</li>
+							<li>
+																<img alt="" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" height="300" loading="lazy" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-11-300x300.jpg" width="300">										<h3><a href="/motris-demo/product/demo-11/">Амортизатор задний для Kia Rio IV</a></h3>
+											<span class="motris-sku">Артикул <bdi>DEMO-11</bdi></span>
+																<span><span class="woocommerce-Price-amount amount">4 290 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></span>
+																<span class="motris-stock motris-stock-instock">
+		<svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>		В наличии 17 шт.	</span>
+						<span data-fitment='{"matches":[{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"incompatible"},{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"incompatible"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"}],"universal":false,"inStock":true}'><span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Проверьте применяемость</span></span>				</li>
+					</ul>
+			</section>
+		<section class="motris-products" aria-labelledby="motris-products-2">
+		<h2 id="motris-products-2">Товары для ТО</h2>
+		<ul>
+							<li>
+																<img alt="" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" height="300" loading="lazy" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-10-300x300.jpg" width="300">										<h3><a href="/motris-demo/product/demo-10/">Воздушный фильтр двигателя Hyundai Solaris II</a></h3>
+											<span class="motris-sku">Артикул <bdi>DEMO-10</bdi></span>
+																<span><span class="woocommerce-Price-amount amount">820 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></span>
+																<span class="motris-stock motris-stock-instock">
+		<svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>		В наличии 10 шт.	</span>
+						<span data-fitment='{"matches":[{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"}],"universal":false,"inStock":true}'><span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Проверьте применяемость</span></span>				</li>
+							<li>
+																<img alt="" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" height="300" loading="lazy" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-7-300x300.jpg" width="300">										<h3><a href="/motris-demo/product/demo-07/">Моторное масло 5W-30, синтетическое, 4 л</a></h3>
+											<span class="motris-sku">Артикул <bdi>DEMO-07</bdi></span>
+																<span><del aria-hidden="true"><span class="woocommerce-Price-amount amount">3 650 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></del> <span class="screen-reader-text">Первоначальная цена составляла 3 650 ₽.</span><ins aria-hidden="true"><span class="woocommerce-Price-amount amount">3 190 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></ins><span class="screen-reader-text">Текущая цена: 3 190 ₽.</span></span>
+																<span class="motris-stock motris-stock-instock">
+		<svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>		В наличии 18 шт.	</span>
+						<span data-fitment='{"matches":[{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"}],"universal":false,"inStock":true}'><span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Проверьте применяемость</span></span>				</li>
+							<li>
+																<img alt="" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" height="300" loading="lazy" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-6-300x300.jpg" width="300">										<h3><a href="/motris-demo/product/demo-06/">Свеча зажигания иридиевая 1.6 MPI</a></h3>
+											<span class="motris-sku">Артикул <bdi>DEMO-06</bdi></span>
+																<span><span class="woocommerce-Price-amount amount">1 190 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></span>
+																<span class="motris-stock motris-stock-instock">
+		<svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>		В наличии 11 шт.	</span>
+						<span data-fitment='{"matches":[{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"incompatible"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"incompatible"}],"universal":false,"inStock":true}'><span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Проверьте применяемость</span></span>				</li>
+							<li>
+																<img alt="" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" height="300" loading="lazy" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-1-300x300.jpg" width="300">										<h3><a href="/motris-demo/product/demo-01/">Масляный фильтр для Kia Rio IV</a></h3>
+											<span class="motris-sku">Артикул <bdi>DEMO-01</bdi></span>
+																<span><del aria-hidden="true"><span class="woocommerce-Price-amount amount">690 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></del> <span class="screen-reader-text">Первоначальная цена составляла 690 ₽.</span><ins aria-hidden="true"><span class="woocommerce-Price-amount amount">550 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></ins><span class="screen-reader-text">Текущая цена: 550 ₽.</span></span>
+																<span class="motris-stock motris-stock-instock">
+		<svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>		В наличии 4 шт.	</span>
+						<span data-fitment='{"matches":[{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"}],"universal":false,"inStock":true}'><span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Проверьте применяемость</span></span>				</li>
+					</ul>
+					<a class="wp-element-button" href="/motris-demo/category/motris-service/">Все товары для ТО</a>
+			</section>
+		<section class="motris-products" aria-labelledby="motris-products-3">
+		<h2 id="motris-products-3">Хиты продаж</h2>
+		<ul>
+							<li>
+																<img alt="" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" height="300" loading="lazy" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-5-300x300.jpg" width="300">										<h3><a href="/motris-demo/product/demo-05/">Свеча зажигания никелевая 1.4 MPI</a></h3>
+											<span class="motris-sku">Артикул <bdi>DEMO-05</bdi></span>
+																<span><span class="woocommerce-Price-amount amount">450 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></span>
+																<span class="motris-stock motris-stock-instock">
+		<svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>		В наличии 33 шт.	</span>
+						<span data-fitment='{"matches":[{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"incompatible"},{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"incompatible"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"}],"universal":false,"inStock":true}'><span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Проверьте применяемость</span></span>				</li>
+							<li>
+																<img alt="" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" height="300" loading="lazy" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-9-300x300.jpg" width="300">										<h3><a href="/motris-demo/product/demo-09/">Воздушный фильтр двигателя Kia Rio IV</a></h3>
+											<span class="motris-sku">Артикул <bdi>DEMO-09</bdi></span>
+																<span><span class="woocommerce-Price-amount amount">890 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></span>
+																<span class="motris-stock motris-stock-instock">
+		<svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>		В наличии 32 шт.	</span>
+						<span data-fitment='{"matches":[{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"}],"universal":false,"inStock":true}'><span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Проверьте применяемость</span></span>				</li>
+							<li>
+																<img alt="" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" height="300" loading="lazy" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-12-300x300.jpg" width="300">										<h3><a href="/motris-demo/product/demo-12/">Амортизатор передний левый для Hyundai Solaris II</a></h3>
+											<span class="motris-sku">Артикул <bdi>DEMO-12</bdi></span>
+																<span><span class="woocommerce-Price-amount amount">6 450 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></span>
+																<span class="motris-stock motris-stock-instock">
+		<svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>		В наличии 24 шт.	</span>
+						<span data-fitment='{"matches":[{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"incompatible"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"incompatible"}],"universal":false,"inStock":true}'><span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Проверьте применяемость</span></span>				</li>
+							<li>
+																<img alt="" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" height="300" loading="lazy" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-13-300x300.jpg" width="300">										<h3><a href="/motris-demo/product/demo-13/">Тормозные колодки передние для Kia Rio IV, комплект</a></h3>
+											<span class="motris-sku">Артикул <bdi>DEMO-13</bdi></span>
+																<span><span class="woocommerce-Price-amount amount">2 390 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></span>
+																<span class="motris-stock motris-stock-instock">
+		<svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>		В наличии 31 шт.	</span>
+						<span data-fitment='{"matches":[{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"}],"universal":false,"inStock":true}'><span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Проверьте применяемость</span></span>				</li>
+							<li>
+																<img alt="" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" height="300" loading="lazy" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-1-300x300.jpg" width="300">										<h3><a href="/motris-demo/product/demo-01/">Масляный фильтр для Kia Rio IV</a></h3>
+											<span class="motris-sku">Артикул <bdi>DEMO-01</bdi></span>
+																<span><del aria-hidden="true"><span class="woocommerce-Price-amount amount">690 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></del> <span class="screen-reader-text">Первоначальная цена составляла 690 ₽.</span><ins aria-hidden="true"><span class="woocommerce-Price-amount amount">550 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></ins><span class="screen-reader-text">Текущая цена: 550 ₽.</span></span>
+																<span class="motris-stock motris-stock-instock">
+		<svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>		В наличии 4 шт.	</span>
+						<span data-fitment='{"matches":[{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"}],"universal":false,"inStock":true}'><span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Проверьте применяемость</span></span>				</li>
+					</ul>
+			</section>
+		<section class="motris-products" aria-labelledby="motris-products-4">
+		<h2 id="motris-products-4">Акции и специальные предложения</h2>
+		<ul>
+							<li>
+																<img alt="" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" height="300" loading="lazy" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-1-300x300.jpg" width="300">										<h3><a href="/motris-demo/product/demo-01/">Масляный фильтр для Kia Rio IV</a></h3>
+											<span class="motris-sku">Артикул <bdi>DEMO-01</bdi></span>
+																<span><del aria-hidden="true"><span class="woocommerce-Price-amount amount">690 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></del> <span class="screen-reader-text">Первоначальная цена составляла 690 ₽.</span><ins aria-hidden="true"><span class="woocommerce-Price-amount amount">550 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></ins><span class="screen-reader-text">Текущая цена: 550 ₽.</span></span>
+																<span class="motris-stock motris-stock-instock">
+		<svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>		В наличии 4 шт.	</span>
+						<span data-fitment='{"matches":[{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"}],"universal":false,"inStock":true}'><span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Проверьте применяемость</span></span>				</li>
+							<li>
+																<img alt="" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" height="300" loading="lazy" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-4-300x300.jpg" width="300">										<h3><a href="/motris-demo/product/demo-04/">Тормозной диск задний для Hyundai Solaris II</a></h3>
+											<span class="motris-sku">Артикул <bdi>DEMO-04</bdi></span>
+																<span><del aria-hidden="true"><span class="woocommerce-Price-amount amount">3 290 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></del> <span class="screen-reader-text">Первоначальная цена составляла 3 290 ₽.</span><ins aria-hidden="true"><span class="woocommerce-Price-amount amount">2 790 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></ins><span class="screen-reader-text">Текущая цена: 2 790 ₽.</span></span>
+																<span class="motris-stock motris-stock-instock">
+		<svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>		В наличии 26 шт.	</span>
+						<span data-fitment='{"matches":[{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"incompatible"}],"universal":false,"inStock":true}'><span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Проверьте применяемость</span></span>				</li>
+							<li>
+																<img alt="" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" height="300" loading="lazy" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-7-300x300.jpg" width="300">										<h3><a href="/motris-demo/product/demo-07/">Моторное масло 5W-30, синтетическое, 4 л</a></h3>
+											<span class="motris-sku">Артикул <bdi>DEMO-07</bdi></span>
+																<span><del aria-hidden="true"><span class="woocommerce-Price-amount amount">3 650 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></del> <span class="screen-reader-text">Первоначальная цена составляла 3 650 ₽.</span><ins aria-hidden="true"><span class="woocommerce-Price-amount amount">3 190 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></ins><span class="screen-reader-text">Текущая цена: 3 190 ₽.</span></span>
+																<span class="motris-stock motris-stock-instock">
+		<svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>		В наличии 18 шт.	</span>
+						<span data-fitment='{"matches":[{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"}],"universal":false,"inStock":true}'><span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Проверьте применяемость</span></span>				</li>
+							<li>
+																<img alt="" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" height="300" loading="lazy" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-15-300x300.jpg" width="300">										<h3><a href="/motris-demo/product/demo-15/">Аккумулятор 60 А·ч, 540 А, обратная полярность</a></h3>
+											<span class="motris-sku">Артикул <bdi>DEMO-15</bdi></span>
+																<span><del aria-hidden="true"><span class="woocommerce-Price-amount amount">7 990 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></del> <span class="screen-reader-text">Первоначальная цена составляла 7 990 ₽.</span><ins aria-hidden="true"><span class="woocommerce-Price-amount amount">6 990 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></ins><span class="screen-reader-text">Текущая цена: 6 990 ₽.</span></span>
+																<span class="motris-stock motris-stock-instock">
+		<svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>		В наличии 16 шт.	</span>
+						<span data-fitment='{"matches":[{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"}],"universal":false,"inStock":true}'><span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Проверьте применяемость</span></span>				</li>
+					</ul>
+			</section>
+		<section class="motris-products" aria-labelledby="motris-products-5">
+		<h2 id="motris-products-5">Новинки</h2>
+		<ul>
+							<li>
+																<img alt="" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" height="300" loading="lazy" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-16-300x300.jpg" width="300">										<h3><a href="/motris-demo/product/demo-16/">Аккумулятор 65 А·ч, 600 А, обратная полярность</a></h3>
+											<span class="motris-sku">Артикул <bdi>DEMO-16</bdi></span>
+																<span><span class="woocommerce-Price-amount amount">9 450 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></span>
+																<span class="motris-stock motris-stock-instock">
+		<svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>		В наличии 23 шт.	</span>
+						<span data-fitment='{"matches":[{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"fit"}],"universal":false,"inStock":true}'><span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Проверьте применяемость</span></span>				</li>
+							<li>
+																<img alt="" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" height="300" loading="lazy" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-15-300x300.jpg" width="300">										<h3><a href="/motris-demo/product/demo-15/">Аккумулятор 60 А·ч, 540 А, обратная полярность</a></h3>
+											<span class="motris-sku">Артикул <bdi>DEMO-15</bdi></span>
+																<span><del aria-hidden="true"><span class="woocommerce-Price-amount amount">7 990 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></del> <span class="screen-reader-text">Первоначальная цена составляла 7 990 ₽.</span><ins aria-hidden="true"><span class="woocommerce-Price-amount amount">6 990 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></ins><span class="screen-reader-text">Текущая цена: 6 990 ₽.</span></span>
+																<span class="motris-stock motris-stock-instock">
+		<svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>		В наличии 16 шт.	</span>
+						<span data-fitment='{"matches":[{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"}],"universal":false,"inStock":true}'><span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Проверьте применяемость</span></span>				</li>
+							<li>
+																<img alt="" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" height="300" loading="lazy" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-14-300x300.jpg" width="300">										<h3><a href="/motris-demo/product/demo-14/">Тормозные колодки задние для Hyundai Solaris II, комплект</a></h3>
+											<span class="motris-sku">Артикул <bdi>DEMO-14</bdi></span>
+																<span><span class="woocommerce-Price-amount amount">2 050 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></span>
+																<span class="motris-stock motris-stock-instock">
+		<svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>		В наличии 9 шт.	</span>
+						<span data-fitment='{"matches":[{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"fit"}],"universal":false,"inStock":true}'><span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Проверьте применяемость</span></span>				</li>
+							<li>
+																<img alt="" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" height="300" loading="lazy" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-13-300x300.jpg" width="300">										<h3><a href="/motris-demo/product/demo-13/">Тормозные колодки передние для Kia Rio IV, комплект</a></h3>
+											<span class="motris-sku">Артикул <bdi>DEMO-13</bdi></span>
+																<span><span class="woocommerce-Price-amount amount">2 390 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></span>
+																<span class="motris-stock motris-stock-instock">
+		<svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>		В наличии 31 шт.	</span>
+						<span data-fitment='{"matches":[{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"}],"universal":false,"inStock":true}'><span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Проверьте применяемость</span></span>				</li>
+							<li>
+																<img alt="" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" height="300" loading="lazy" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-12-300x300.jpg" width="300">										<h3><a href="/motris-demo/product/demo-12/">Амортизатор передний левый для Hyundai Solaris II</a></h3>
+											<span class="motris-sku">Артикул <bdi>DEMO-12</bdi></span>
+																<span><span class="woocommerce-Price-amount amount">6 450 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></span>
+																<span class="motris-stock motris-stock-instock">
+		<svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>		В наличии 24 шт.	</span>
+						<span data-fitment='{"matches":[{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"incompatible"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"incompatible"}],"universal":false,"inStock":true}'><span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Проверьте применяемость</span></span>				</li>
+							<li>
+																<img alt="" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" height="300" loading="lazy" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-11-300x300.jpg" width="300">										<h3><a href="/motris-demo/product/demo-11/">Амортизатор задний для Kia Rio IV</a></h3>
+											<span class="motris-sku">Артикул <bdi>DEMO-11</bdi></span>
+																<span><span class="woocommerce-Price-amount amount">4 290 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></span>
+																<span class="motris-stock motris-stock-instock">
+		<svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>		В наличии 17 шт.	</span>
+						<span data-fitment='{"matches":[{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"incompatible"},{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"incompatible"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"}],"universal":false,"inStock":true}'><span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Проверьте применяемость</span></span>				</li>
+							<li>
+																<img alt="" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" height="300" loading="lazy" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-10-300x300.jpg" width="300">										<h3><a href="/motris-demo/product/demo-10/">Воздушный фильтр двигателя Hyundai Solaris II</a></h3>
+											<span class="motris-sku">Артикул <bdi>DEMO-10</bdi></span>
+																<span><span class="woocommerce-Price-amount amount">820 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></span>
+																<span class="motris-stock motris-stock-instock">
+		<svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>		В наличии 10 шт.	</span>
+						<span data-fitment='{"matches":[{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Hyundai","model":"Solaris","generation":"II","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"}],"universal":false,"inStock":true}'><span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Проверьте применяемость</span></span>				</li>
+							<li>
+																<img alt="" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" height="300" loading="lazy" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-9-300x300.jpg" width="300">										<h3><a href="/motris-demo/product/demo-09/">Воздушный фильтр двигателя Kia Rio IV</a></h3>
+											<span class="motris-sku">Артикул <bdi>DEMO-09</bdi></span>
+																<span><span class="woocommerce-Price-amount amount">890 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></span>
+																<span class="motris-stock motris-stock-instock">
+		<svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>		В наличии 32 шт.	</span>
+						<span data-fitment='{"matches":[{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2020","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.6 MPI","transmission":"6\u0410\u041a\u041f\u041f"},"status":"fit"},{"vehicle":{"make":"Kia","model":"Rio","generation":"IV","year":"2019","body":"\u0421\u0435\u0434\u0430\u043d","engine":"1.4 MPI","transmission":"6\u041c\u041a\u041f\u041f"},"status":"fit"}],"universal":false,"inStock":true}'><span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Проверьте применяемость</span></span>				</li>
+					</ul>
+			</section>
+			<label hidden><input id="motris-personalization" type="checkbox"> Персонализация</label>
+			<section aria-labelledby="motris-conditions">
+		<h2 id="motris-conditions">Условия покупки в Москве и Московской области</h2>
+		<ul>
+												<li><a href="/motris-demo/delivery/">Доставка</a></li>
+																<li><a href="/motris-demo/payment/">Оплата</a></li>
+																<li><a href="/motris-demo/pickup/">Самовывоз</a></li>
+																<li><a href="/motris-demo/warranty/">Гарантии</a></li>
+																<li><a href="/motris-demo/authenticity/">Проверка оригинальности</a></li>
+									</ul>
+	</section>
+				<section aria-labelledby="motris-help">
+			<h2 id="motris-help">Помощь в подборе</h2>
+			<div class="motris-help-links">
+									<a href="/motris-demo/help/">Помощь в подборе</a>
+							</div>
+		</section>
+				<section aria-labelledby="motris-about">
+			<h2 id="motris-about">О магазине MOTRIS</h2>
+							<p>Учебный каталог деталей для Kia Rio и Hyundai Solaris. Заказы и обращения остаются в демоверсии.</p>
+					</section>
+		</main>
+	
+<footer class="wp-block-template-part"><div class="motris-footer">
+<div><a class="motris-footer__brand" href="/motris-demo/">MOTRIS</a></div>
+<nav aria-label="Подвал"><a href="/motris-demo/catalog/">Каталог</a><a href="/motris-demo/brands/">Бренды</a><a href="/motris-demo/vehicles/">Автомобили</a><a href="/motris-demo/sitemap/">Карта сайта</a><a href="/motris-demo/offers/">Акции</a><a href="/motris-demo/sale/">Уценка</a><a href="/motris-demo/gifts/">Подарки</a><a href="/motris-demo/recommendations/">Рекомендации</a><a href="/motris-demo/guest-order/">Гостевой заказ</a><a href="/motris-demo/help/">Помощь в подборе</a><a href="/motris-demo/advantages/">Преимущества MOTRIS</a><a href="/motris-demo/delivery/">Доставка</a><a href="/motris-demo/pickup/">Самовывоз</a><a href="/motris-demo/payment/">Оплата</a><a href="/motris-demo/warranty/">Гарантии</a><a href="/motris-demo/authenticity/">Проверка оригинальности</a></nav>
+</div>
+
+</footer>
+</div>
+	<dialog id="motris-mini" aria-label="Корзина" data-cart="/motris-demo/cart/">
+		<form method="dialog"><button>Закрыть</button></form>
+		<h2>Корзина</h2><div aria-live="polite"></div>
+		<p><a class="wp-element-button" href="/motris-demo/cart/">Перейти в корзину</a></p>
+	</dialog>
+	<link rel="stylesheet" id="wc-blocks-style-css" href="/motris-demo/wp-content/plugins/woocommerce/assets/client/blocks/wc-blocks.css" media="all">
+<script src="/motris-demo/data.js"></script><script src="/motris-demo/wp-content/themes/motris/assets/menu.js"></script><script src="/motris-demo/demo.js"></script><script src="/motris-demo/basket.js"></script><script src="/motris-demo/catalog.js"></script><script src="/motris-demo/wp-content/themes/motris/assets/vehicle.js"></script><script src="/motris-demo/wp-content/themes/motris/assets/recommendations.js"></script></body>
+</html>

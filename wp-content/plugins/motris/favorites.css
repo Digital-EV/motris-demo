@@ -1,0 +1,87 @@
+#motris-favorites {
+	margin: 2rem auto;
+	padding: 0 1rem;
+	max-width: var(--wp--style--global--wide-size);
+	overflow-wrap: anywhere;
+}
+#motris-favorites article,
+#motris-favorites form:not([hidden]) {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: .75rem;
+}
+#motris-favorites article {
+	padding-block: 1rem;
+	border-top: 1px solid var(--wp--preset--color--border);
+}
+#motris-favorites h2 {
+	margin: 0 auto 0 0;
+	font-size: var(--wp--preset--font-size--card-title);
+}
+#motris-favorites :is(input,select,label,form) {
+	max-width: 100%;
+	box-sizing: border-box;
+}
+#motris-favorites form { margin: 1rem 0; }
+#motris-favorites h2 { text-wrap: balance; }
+#motris-favorites [data-management]:not([hidden]) {
+	display: flex;
+	gap: .75rem;
+	flex-wrap: wrap;
+	margin-bottom: 1rem;
+}
+:is(#motris-favorites [data-items], #motris-comparison):not(:has(*)) {
+	padding: 1.5rem;
+	border-radius: .75rem;
+	background: var(--wp--preset--color--surface);
+}
+@media (max-width: 540px) {
+	#motris-favorites article > :is(h2, button, fieldset, form) { flex-basis: 100%; }
+	#motris-favorites article form { margin: 0; }
+	#motris-favorites article form button { width: 100%; }
+}
+#motris-favorites :is(button,select,input:not([type=checkbox])),
+button[data-motris-favorite] {
+	min-height: 2.75rem;
+	padding: .5rem .75rem;
+	border-radius: .5rem;
+	border: 1px solid var(--wp--preset--color--border);
+	background: var(--wp--preset--color--white);
+	color: var(--wp--preset--color--navy);
+	font: inherit;
+}
+#motris-favorites button,
+button[data-motris-favorite] { cursor: pointer; }
+#motris-favorites button:hover,
+button[data-motris-favorite]:hover {
+	background: var(--wp--preset--color--navy);
+	color: var(--wp--preset--color--white);
+}
+#motris-favorites fieldset {
+	min-width: 0;
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: .5rem;
+}
+#motris-favorites fieldset label { display: block; padding-block: .25rem; }
+#motris-favorites h2 a,
+#motris-comparison thead a {
+	font: var(--wp--custom--weight--semibold) var(--wp--preset--font-size--card-title)/var(--wp--custom--leading--title) var(--wp--preset--font-family--inter);
+}
+:is(#motris-favorites, #motris-comparison) .amount:not(del > *) {
+	font: var(--wp--custom--weight--bold) var(--wp--preset--font-size--card-price)/var(--wp--custom--leading--price) var(--wp--preset--font-family--manrope);
+	font-variant-numeric: tabular-nums;
+}
+:is(#motris-favorites, #motris-comparison) .motris-saved-cart button[type="submit"] {
+	background: var(--wp--preset--color--orange);
+	color: var(--wp--preset--color--navy);
+	font-weight: var(--wp--custom--weight--bold);
+	border-color: transparent;
+}
+.motris-saved-cart button:hover { text-decoration: underline; }
+.motris-watch-notice {
+	display: block;
+	padding: 1rem;
+	color: var(--wp--preset--color--white);
+	background: var(--wp--preset--color--navy);
+}

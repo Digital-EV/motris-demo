@@ -1,0 +1,7 @@
+.demo-status{position:fixed;z-index:9999;bottom:1.5rem;left:50%;transform:translateX(-50%);border-radius:.75rem;background:#10223a;color:white;box-shadow:0 6px 18px #0a1f3b22;padding:.85rem 1.2rem;max-width:min(90vw,34rem);width:max-content;font-size:1rem;line-height:1.4;box-sizing:border-box}
+.demo-hint{font-size:.93rem;margin:.4rem 0 1rem;color:#405369}
+[data-demo-form] :disabled{cursor:not-allowed}
+[data-demo-form] [aria-disabled]{opacity:.75}
+.woocommerce-product-gallery img{max-width:100%;height:auto}
+.woocommerce-tabs [hidden],.demo-status[hidden]{display:none!important}
+

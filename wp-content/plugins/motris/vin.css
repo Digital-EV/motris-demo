@@ -1,0 +1,41 @@
+.motris-vin-result {
+	max-width: 36rem;
+	margin: 10vh auto;
+	color: var(--wp--preset--color--navy);
+}
+.motris-vin-result [role] {
+	display: flex;
+	gap: .5rem;
+	font-size: var(--wp--preset--font-size--caption);
+	font-weight: var(--wp--custom--weight--semibold);
+	color: var(--wp--preset--color--success);
+	margin-bottom: 2rem;
+}
+.motris-vin-result [role=alert] { color: var(--wp--preset--color--error); }
+.motris-vin-result svg { flex-shrink: 0; }
+.motris-vin-result a { display: inline-block; padding: .75rem 1rem; border-radius: .5rem; }
+#vin-request {
+	padding: 1rem;
+	border-radius: 1rem;
+	background: var(--wp--preset--color--surface);
+}
+#vin-request h2 { margin-top: 0; }
+#vin-request form {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+	gap: 1rem;
+	align-items: start;
+}
+#vin-request label { min-width: 0; }
+#vin-request :is(input:not([type=checkbox]), textarea) {
+	box-sizing: border-box;
+	display: block;
+	font: inherit;
+	width: 100%;
+	padding: .5rem;
+	min-height: 44px;
+	border: 1px solid var(--wp--preset--color--navy);
+	border-radius: .5rem;
+	background: var(--wp--preset--color--white);
+}
+#vin-request button { min-height: 44px; cursor: pointer; }

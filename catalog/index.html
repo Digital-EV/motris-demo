@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="ru-RU">
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Магазин — MOTRIS</title>
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+
+</style>
+<link rel="stylesheet" id="wc-blocks-style-css" href="/motris-demo/wp-content/plugins/woocommerce/assets/client/blocks/wc-blocks.css" media="all">
+<link rel="stylesheet" id="wc-blocks-style-breadcrumbs-css" href="/motris-demo/wp-content/plugins/woocommerce/assets/client/blocks/breadcrumbs.css" media="all">
+<style id="motris-breadcrumbs-inline-css">
+.wc-block-breadcrumbs nav.woocommerce-breadcrumb {
+	padding-block: 1rem;
+	margin: 0;
+	font-size: var(--wp--preset--font-size--detail);
+	line-height: var(--wp--custom--leading--breadcrumbs);
+	color: var(--wp--preset--color--muted);
+	overflow-wrap: anywhere;
+}
+
+.wc-block-breadcrumbs nav.woocommerce-breadcrumb a {
+	color: var(--wp--preset--color--blue);
+	text-underline-offset: .2em;
+}
+
+.wc-block-breadcrumbs [aria-current="page"] {
+	color: var(--wp--preset--color--navy);
+	font-weight: var(--wp--custom--weight--semibold);
+}
+
+.wc-block-breadcrumbs i {
+	margin-inline: .25em;
+	font-style: normal;
+}
+
+
+</style>
+<style id="wp-block-query-title-inline-css">
+.wp-block-query-title{box-sizing:border-box}
+
+</style>
+<link rel="stylesheet" id="wc-blocks-style-store-notices-css" href="/motris-demo/wp-content/plugins/woocommerce/assets/client/blocks/store-notices.css" media="all">
+<link rel="stylesheet" id="wc-blocks-style-product-results-count-css" href="/motris-demo/wp-content/plugins/woocommerce/assets/client/blocks/woocommerce/product-results-count-style.css" media="all">
+<style id="wp-interactivity-router-animations-inline-css">
+			.wp-interactivity-router-loading-bar {
+				position: fixed;
+				top: 0;
+				left: 0;
+				margin: 0;
+				padding: 0;
+				width: 100vw;
+				max-width: 100vw !important;
+				height: 4px;
+				background-color: #000;
+				opacity: 0
+			}
+			.wp-interactivity-router-loading-bar.start-animation {
+				animation: wp-interactivity-router-loading-bar-start-animation 30s cubic-bezier(0.03, 0.5, 0, 1) forwards
+			}
+			.wp-interactivity-router-loading-bar.finish-animation {
+				animation: wp-interactivity-router-loading-bar-finish-animation 300ms ease-in
+			}
+			@keyframes wp-interactivity-router-loading-bar-start-animation {
+				0% { transform: scaleX(0); transform-origin: 0 0; opacity: 1 }
+				100% { transform: scaleX(1); transform-origin: 0 0; opacity: 1 }
+			}
+			@keyframes wp-interactivity-router-loading-bar-finish-animation {
+				0% { opacity: 1 }
+				50% { opacity: 1 }
+				100% { opacity: 0 }
+			}
+
+</style>
+<style id="woocommerce-catalog-sorting-style-inline-css">
+@keyframes wc-skeleton-shimmer{to{transform:translateX(100%)}}.woocommerce.wc-block-catalog-sorting form{float:none}.woocommerce.wc-block-catalog-sorting label{margin-bottom:0;margin-right:.25rem;vertical-align:middle}.woocommerce.wc-block-catalog-sorting .woocommerce-ordering{display:flex;gap:.25em;margin:auto}.woocommerce.wc-block-catalog-sorting.has-text-align-center .woocommerce-ordering{justify-content:center}.woocommerce.wc-block-catalog-sorting.has-text-align-right .woocommerce-ordering{justify-content:flex-end}.woocommerce.wc-block-catalog-sorting :where(select.orderby){field-sizing:content;font-size:inherit}
+
+
+</style>
+<style id="wp-block-group-inline-css">
+.wp-block-group{box-sizing:border-box}:where(.wp-block-group.wp-block-group-is-layout-constrained){position:relative}
+
+</style>
+<link rel="stylesheet" id="wc-blocks-style-product-image-css" href="/motris-demo/wp-content/plugins/woocommerce/assets/client/blocks/product-image.css" media="all">
+<style id="wp-block-post-title-inline-css">
+.wp-block-post-title{box-sizing:border-box;overflow-wrap:anywhere;word-break:normal}.wp-block-post-title :where(a){font-family:inherit;font-size:inherit;font-style:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;text-decoration:inherit}
+
+</style>
+<style id="woocommerce-product-price-style-inline-css">
+@keyframes wc-skeleton-shimmer{to{transform:translateX(100%)}}.wc-block-components-product-price--align-left{display:block;text-align:left}.wc-block-components-product-price--align-center{display:block;text-align:center}.wc-block-components-product-price--align-right{display:block;text-align:right}.wc-block-components-product-price{display:block}.wc-block-components-product-price>:empty,.wc-block-components-product-price[hidden]{display:none}.wc-block-components-product-price .wc-block-all-products .wc-block-components-product-price{margin-bottom:12px}.wc-block-components-product-price ins{text-decoration:none}.wc-block-components-product-price .woocommerce-Price-amount{white-space:nowrap}.wc-block-components-product-price__value.is-discounted{margin-left:.5em}.is-loading .wc-block-components-product-price:before{background-color:currentColor!important;border:0!important;border-radius:.25rem;box-shadow:none;color:currentColor!important;content:".";display:block;display:inline-block;line-height:1;max-width:100%!important;opacity:.15;outline:0!important;overflow:hidden!important;pointer-events:none;position:relative!important;width:100%;width:5em;z-index:1}.is-loading .wc-block-components-product-price:before>*{visibility:hidden}.is-loading .wc-block-components-product-price:before:after{animation:loading__animation 1.5s ease-in-out infinite;background-image:linear-gradient(90deg,currentColor,hsla(0,0%,96%,.302),currentColor);background-repeat:no-repeat;content:" ";display:block;height:100%;left:0;position:absolute;right:0;top:0;transform:translateX(-100%)}@keyframes loading__animation{to{transform:translateX(100%)}}@media screen and (prefers-reduced-motion:reduce){.is-loading .wc-block-components-product-price:before{animation:none}}
+
+
+</style>
+<style id="wp-block-button-inline-css">
+.wp-block-button__link{align-content:center;box-sizing:border-box;cursor:pointer;display:inline-block;height:100%;overflow-wrap:anywhere;text-align:center;word-break:normal}.wp-block-button__link.aligncenter{text-align:center}.wp-block-button__link.alignright{text-align:right}:where(.wp-block-button__link){border-radius:9999px;box-shadow:none;padding:calc(.667em + 2px) calc(1.333em + 2px);text-decoration:none}.wp-block-button[style*=text-decoration] .wp-block-button__link{text-decoration:inherit}.wp-block-buttons>.wp-block-button.has-custom-width{max-width:none}.wp-block-buttons>.wp-block-button.has-custom-width .wp-block-button__link{width:100%}.wp-block-buttons>.wp-block-button.has-custom-font-size .wp-block-button__link{font-size:inherit}.wp-block-buttons>.wp-block-button[class*=wp-block-button__width]{width:calc(var(--wp--block-button--width)*1% - var(--wp--style--block-gap, .5em)*(1 - var(--wp--block-button--width)/100))}.wp-block-buttons>.wp-block-button.wp-block-button__width-25{width:calc(25% - var(--wp--style--block-gap, .5em)*.75)}.wp-block-buttons>.wp-block-button.wp-block-button__width-50{width:calc(50% - var(--wp--style--block-gap, .5em)*.5)}.wp-block-buttons>.wp-block-button.wp-block-button__width-75{width:calc(75% - var(--wp--style--block-gap, .5em)*.25)}.wp-block-buttons>.wp-block-button.wp-block-button__width-100{flex-basis:100%;width:100%}.wp-block-buttons.is-vertical>.wp-block-button[class*=wp-block-button__width]{width:calc(var(--wp--block-button--width)*1%)}.wp-block-buttons.is-vertical>.wp-block-button.wp-block-button__width-25{width:25%}.wp-block-buttons.is-vertical>.wp-block-button.wp-block-button__width-50{width:50%}.wp-block-buttons.is-vertical>.wp-block-button.wp-block-button__width-75{width:75%}.wp-block-button.is-style-squared,.wp-block-button__link.wp-block-button.is-style-squared{border-radius:0}.wp-block-button.no-border-radius,.wp-block-button__link.no-border-radius{border-radius:0!important}:root :where(.wp-block-button .wp-block-button__link.is-style-outline),:root :where(.wp-block-button.is-style-outline>.wp-block-button__link){border:2px solid;padding:.667em 1.333em}:root :where(.wp-block-button .wp-block-button__link.is-style-outline:not(.has-text-color)),:root :where(.wp-block-button.is-style-outline>.wp-block-button__link:not(.has-text-color)){color:currentColor}:root :where(.wp-block-button .wp-block-button__link.is-style-outline:not(.has-background)),:root :where(.wp-block-button.is-style-outline>.wp-block-button__link:not(.has-background)){background-color:transparent;background-image:none}
+
+</style>
+<style id="woocommerce-product-button-style-inline-css">
+@keyframes wc-skeleton-shimmer{to{transform:translateX(100%)}}.wp-block-button.wc-block-components-product-button{align-items:center;display:flex;flex-direction:column;gap:12px;justify-content:center;white-space:normal}.wp-block-button.wc-block-components-product-button.is-style-outline .wp-block-button__link{border:2px solid}.wp-block-button.wc-block-components-product-button.is-style-outline .wp-block-button__link:not(.has-text-color){color:currentColor}.wp-block-button.wc-block-components-product-button.is-style-outline .wp-block-button__link:not(.has-background){background-color:transparent;background-image:none}.wp-block-button.wc-block-components-product-button.has-custom-width .wp-block-button__link{box-sizing:border-box}.wp-block-button.wc-block-components-product-button.wp-block-button__width-25 .wp-block-button__link{width:25%}.wp-block-button.wc-block-components-product-button.wp-block-button__width-50 .wp-block-button__link{width:50%}.wp-block-button.wc-block-components-product-button.wp-block-button__width-75 .wp-block-button__link{width:75%}.wp-block-button.wc-block-components-product-button.wp-block-button__width-100 .wp-block-button__link{width:100%}.wp-block-button.wc-block-components-product-button .wp-block-button__link{display:inline-flex;justify-content:center;text-align:center;white-space:normal;width:auto}.wp-block-button.wc-block-components-product-button a[hidden],.wp-block-button.wc-block-components-product-button button[hidden]{display:none}@keyframes slideOut{0%{transform:translateY(0)}to{transform:translateY(-100%)}}@keyframes slideIn{0%{opacity:0;transform:translateY(90%)}to{opacity:1;transform:translate(0)}}.wp-block-button.wc-block-components-product-button.align-left{align-items:flex-start}.wp-block-button.wc-block-components-product-button.align-right{align-items:flex-end}.wp-block-button.wc-block-components-product-button .wc-block-components-product-button__button{align-items:center;border-style:none;display:inline-flex;justify-content:center;line-height:inherit;overflow:hidden;white-space:normal;word-break:normal}.wp-block-button.wc-block-components-product-button .wc-block-components-product-button__button span.wc-block-slide-out{animation:slideOut .1s linear 1 normal forwards}.wp-block-button.wc-block-components-product-button .wc-block-components-product-button__button span.wc-block-slide-in{animation:slideIn .1s linear 1 normal}.wp-block-button.wc-block-components-product-button .wc-block-components-product-button__button--placeholder{background-color:currentColor!important;border:0!important;border-radius:.25rem;box-shadow:none;color:currentColor!important;display:block;line-height:1;max-width:100%!important;min-height:3em;min-width:8em;opacity:.15;outline:0!important;overflow:hidden!important;pointer-events:none;position:relative!important;width:100%;z-index:1}.wp-block-button.wc-block-components-product-button .wc-block-components-product-button__button--placeholder>*{visibility:hidden}.wp-block-button.wc-block-components-product-button .wc-block-components-product-button__button--placeholder:after{animation:loading__animation 1.5s ease-in-out infinite;background-image:linear-gradient(90deg,currentColor,hsla(0,0%,96%,.302),currentColor);background-repeat:no-repeat;content:" ";display:block;height:100%;left:0;position:absolute;right:0;top:0;transform:translateX(-100%)}@keyframes loading__animation{to{transform:translateX(100%)}}@media screen and (prefers-reduced-motion:reduce){.wp-block-button.wc-block-components-product-button .wc-block-components-product-button__button--placeholder{animation:none}}.wc-block-all-products .wp-block-button.wc-block-components-product-button{margin-bottom:12px}.theme-twentytwentyone .editor-styles-wrapper .wc-block-components-product-button .wp-block-button__link{background-color:var(--button--color-background);border-color:var(--button--color-background);color:var(--button--color-text)}
+
+
+</style>
+<link rel="stylesheet" id="wc-blocks-style-product-sale-badge-css" href="/motris-demo/wp-content/plugins/woocommerce/assets/client/blocks/product-sale-badge.css" media="all">
+<style id="woocommerce-product-template-style-inline-css">
+@keyframes wc-skeleton-shimmer{to{transform:translateX(100%)}}.wc-block-product-template{list-style:none;margin-bottom:0;margin-top:0;max-width:100%;padding:0}.wc-block-product-template.wc-block-product-template{background:none}.wc-block-product-template.is-flex-container{display:flex;flex-direction:row;flex-wrap:wrap;gap:1.25em}.wc-block-product-template.is-flex-container>li{list-style:none;margin:0;width:100%}@media(min-width:600px){.wc-block-product-template.is-flex-container.is-flex-container.columns-2>li{width:calc(50% - .625em)}.wc-block-product-template.is-flex-container.is-flex-container.columns-3>li{width:calc(33.33333% - .83333em)}.wc-block-product-template.is-flex-container.is-flex-container.columns-4>li{width:calc(25% - .9375em)}.wc-block-product-template.is-flex-container.is-flex-container.columns-5>li{width:calc(20% - 1em)}.wc-block-product-template.is-flex-container.is-flex-container.columns-6>li{width:calc(16.66667% - 1.04167em)}}.wc-block-product-template__responsive{grid-gap:1.25em;display:grid}.wc-block-product-template__responsive.columns-2{grid-template-columns:repeat(auto-fill,minmax(max(150px,calc(50% - .625em)),1fr))}.wc-block-product-template__responsive.columns-3{grid-template-columns:repeat(auto-fill,minmax(max(150px,calc(33.33333% - .83333em)),1fr))}.wc-block-product-template__responsive.columns-4{grid-template-columns:repeat(auto-fill,minmax(max(150px,calc(25% - .9375em)),1fr))}.wc-block-product-template__responsive.columns-5{grid-template-columns:repeat(auto-fill,minmax(max(150px,calc(20% - 1em)),1fr))}.wc-block-product-template__responsive.columns-6{grid-template-columns:repeat(auto-fill,minmax(max(150px,calc(16.66667% - 1.04167em)),1fr))}.wc-block-product-template__responsive>li{margin-block-start:0}:where(.wc-block-product-template .wc-block-product)>:not(:last-child){margin-bottom:.75rem;margin-top:0}.is-product-collection-layout-list .wc-block-product:not(:last-child){margin-bottom:1.2rem}.is-product-collection-layout-carousel{container-name:carousel;container-type:inline-size;overflow-x:auto;position:relative;scroll-padding:0 30%;scroll-snap-type:x mandatory;scrollbar-width:none}.is-product-collection-layout-carousel .wc-block-product{box-sizing:border-box;flex-basis:0;max-width:400px;min-width:42.5%;padding:4px;scroll-snap-align:center}@container carousel (min-width: 600px){.is-product-collection-layout-carousel .wc-block-product{min-width:28.5%}}@container carousel (min-width: 782px){.is-product-collection-layout-carousel .wc-block-product{min-width:29%}}@container carousel (min-width: 960px){.is-product-collection-layout-carousel .wc-block-product{min-width:22%}}@container carousel (min-width: 1280px){.is-product-collection-layout-carousel .wc-block-product{min-width:18%}}@container carousel (min-width: 1440px){.is-product-collection-layout-carousel .wc-block-product{min-width:15%}}
+
+
+</style>
+<style id="woocommerce-product-collection-style-inline-css">
+@keyframes wc-skeleton-shimmer{to{transform:translateX(100%)}}.wp-block-woocommerce-product-collection{margin-bottom:30px}.wp-block-woocommerce-product-collection .wc-block-components-product-stock-indicator{text-align:center}.wp-block-woocommerce-product-collection .wc-block-components-notices:not(:has(*))+.wc-block-product-template{margin-block-start:0}@media(max-width:600px)and (hover:none)and (pointer:coarse){.wp-block-woocommerce-product-collection:has(.is-product-collection-layout-carousel) :where(.wc-block-next-previous-buttons.wc-block-next-previous-buttons){display:none}}.wc-product-collection-carousel-header .wp-block-heading{margin-bottom:0;margin-top:0}.wc-block-components-notice-banner .wc-block-components-button.wc-block-components-notice-banner__dismiss[hidden]{display:none}
+
+
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+
+</style>
+<style id="wp-block-library-inline-css">
+:root{--wp-block-synced-color:#7a00df;--wp-block-synced-color--rgb:122,0,223;--wp-bound-block-color:var(--wp-block-synced-color);--wp-editor-canvas-background:#ddd;--wp-admin-theme-color:#3858e9;--wp-admin-theme-color--rgb:56,88,233;--wp-admin-theme-color-darker-10:#2145e6;--wp-admin-theme-color-darker-10--rgb:33.0384615385,68.7307692308,230.4615384615;--wp-admin-theme-color-darker-20:#183ad6;--wp-admin-theme-color-darker-20--rgb:23.6923076923,58.1538461538,214.3076923077;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){:root{--wp-admin-border-width-focus:1.5px}}body.admin-color-fresh{--wp-admin-theme-color:#007cba;--wp-admin-theme-color--rgb:0,124,186;--wp-admin-theme-color-darker-10:#006ba1;--wp-admin-theme-color-darker-10--rgb:0,107,160.5;--wp-admin-theme-color-darker-20:#005a87;--wp-admin-theme-color-darker-20--rgb:0,90,135;--wp-admin-border-width-focus:2px}@media (min-resolution:192dpi){body.admin-color-fresh{--wp-admin-border-width-focus:1.5px}}.wp-element-button{cursor:pointer}:root .has-very-light-gray-background-color{background-color:#eee}:root .has-very-dark-gray-background-color{background-color:#313131}:root .has-very-light-gray-color{color:#eee}:root .has-very-dark-gray-color{color:#313131}:root .has-vivid-green-cyan-to-vivid-cyan-blue-gradient-background{background:linear-gradient(135deg,#00d084,#0693e3)}:root .has-purple-crush-gradient-background{background:linear-gradient(135deg,#34e2e4,#4721fb 50%,#ab1dfe)}:root .has-hazy-dawn-gradient-background{background:linear-gradient(135deg,#faaca8,#dad0ec)}:root .has-subdued-olive-gradient-background{background:linear-gradient(135deg,#fafae1,#67a671)}:root .has-atomic-cream-gradient-background{background:linear-gradient(135deg,#fdd79a,#004a59)}:root .has-nightshade-gradient-background{background:linear-gradient(135deg,#330968,#31cdcf)}:root .has-midnight-gradient-background{background:linear-gradient(135deg,#020381,#2874fc)}:root{--wp--preset--font-size--normal:16px;--wp--preset--font-size--huge:42px}.has-regular-font-size{font-size:1em}.has-larger-font-size{font-size:2.625em}.has-normal-font-size{font-size:var(--wp--preset--font-size--normal)}.has-huge-font-size{font-size:var(--wp--preset--font-size--huge)}:root .has-text-align-center{text-align:center}:root .has-text-align-left{text-align:left}:root .has-text-align-right{text-align:right}:root .has-inline-color,:root .has-link-color a,:root .has-text-color{-webkit-text-fill-color:currentColor}.has-fit-text{white-space:nowrap!important}#end-resizable-editor-section{display:none}.aligncenter{clear:both}.items-justified-left{justify-content:flex-start}.items-justified-center{justify-content:center}.items-justified-right{justify-content:flex-end}.items-justified-space-between{justify-content:space-between}.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;overflow-wrap:normal!important;padding:0;position:absolute;width:1px;word-break:normal!important}.screen-reader-text:focus{background-color:#ddd;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}html :where(.has-border-color){border-style:solid}html :where([style^=border-color],[style*=";border-color"],[style*="; border-color"]){border-style:solid}html :where([style^=border-top-color],[style*=";border-top-color"],[style*="; border-top-color"]){border-top-style:solid}html :where([style^=border-right-color],[style*=";border-right-color"],[style*="; border-right-color"]){border-right-style:solid}html :where([style^=border-bottom-color],[style*=";border-bottom-color"],[style*="; border-bottom-color"]){border-bottom-style:solid}html :where([style^=border-left-color],[style*=";border-left-color"],[style*="; border-left-color"]){border-left-style:solid}html :where([style^=border-width],[style*=";border-width"],[style*="; border-width"]){border-style:solid}html :where([style^=border-top-width],[style*=";border-top-width"],[style*="; border-top-width"]){border-top-style:solid}html :where([style^=border-right-width],[style*=";border-right-width"],[style*="; border-right-width"]){border-right-style:solid}html :where([style^=border-bottom-width],[style*=";border-bottom-width"],[style*="; border-bottom-width"]){border-bottom-style:solid}html :where([style^=border-left-width],[style*=";border-left-width"],[style*="; border-left-width"]){border-left-style:solid}html :where(img[class*=wp-image-]){height:auto;max-width:100%}:where(figure){margin:0 0 1em}html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:var(--wp-admin--admin-bar--height,0px)}@media screen and (max-width:600px){html :where(.is-position-sticky){--wp-admin--admin-bar--position-offset:0px}}@supports (not (-webkit-backdrop-filter:blur(1px))) and (not (-moz-appearance:none)){mtd[columnalign=right]{text-align:-webkit-right}mtd[columnalign=left]{text-align:-webkit-left}menclose[notation~=top]{border-top:.065em solid;padding-top:.1em}menclose[notation~=bottom]{border-bottom:.065em solid;padding-bottom:.1em}}
+
+</style>
+<link rel="stylesheet" id="woocommerce-blocktheme-css" href="/motris-demo/wp-content/plugins/woocommerce/assets/css/woocommerce-blocktheme.css" media="all">
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #FFFFFF;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--color--navy: #142B49;--wp--preset--color--blue: #2457A7;--wp--preset--color--orange: #FF7A00;--wp--preset--color--surface: #F5F7FA;--wp--preset--color--text: #1B2533;--wp--preset--color--muted: #58677A;--wp--preset--color--border: #DFE5EC;--wp--preset--color--success: #15803D;--wp--preset--color--warning: #A16207;--wp--preset--color--error: #C62828;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--font-size--caption: .875rem;--wp--preset--font-size--detail: .9375rem;--wp--preset--font-size--body: 1rem;--wp--preset--font-size--card-title: 1.0625rem;--wp--preset--font-size--card-price: 1.4375rem;--wp--preset--font-size--brand: 1.5rem;--wp--preset--font-size--price: clamp(1.875rem, 1.75rem + .6vw, 2.25rem);--wp--preset--font-size--error-code: clamp(4rem, 10vw, 8rem);--wp--preset--font-family--inter: Inter, system-ui, sans-serif;--wp--preset--font-family--manrope: Manrope, system-ui, sans-serif;--wp--preset--text-shadow--light: 0.05em 0.05em 0.1em rgba(0, 0, 0, 0.3);--wp--preset--text-shadow--strong: 0.1em 0.1em 0.25em rgba(0, 0, 0, 0.5);--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);--wp--custom--weight--regular: 400;--wp--custom--weight--medium: 500;--wp--custom--weight--semibold: 600;--wp--custom--weight--bold: 700;--wp--custom--weight--heavy: 800;--wp--custom--leading--body: 1.5;--wp--custom--leading--title: 1.4;--wp--custom--leading--price: 1.3;--wp--custom--leading--compact: 1;--wp--custom--leading--breadcrumbs: 1.8;}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:root { --wp--style--global--content-size: 72rem;--wp--style--global--wide-size: 84rem; }:where(body) { margin: 0; }.wp-site-blocks > .alignleft { float: left; margin-right: 2em; }.wp-site-blocks > .alignright { float: right; margin-left: 2em; }.wp-site-blocks > .aligncenter { justify-content: center; margin-left: auto; margin-right: auto; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}.is-layout-flow > .alignleft{float: left;margin-left: 0;margin-right: 2em;}.is-layout-flow > .alignright{float: right;margin-left: 2em;margin-right: 0;}.is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignleft{float: left;margin-left: 0;margin-right: 2em;}.is-layout-constrained > .alignright{float: right;margin-left: 2em;margin-right: 0;}.is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{background-color: var(--wp--preset--color--white);color: var(--wp--preset--color--text);font-family: var(--wp--preset--font-family--inter);font-size: var(--wp--preset--font-size--body);line-height: var(--wp--custom--leading--body);padding-top: 0;padding-right: clamp(1rem, 4vw, 3rem);padding-bottom: 0;padding-left: clamp(1rem, 4vw, 3rem);}a:where(:not(.wp-element-button)){color: var(--wp--preset--color--blue);}h1, h2, h3, h4, h5, h6{font-family: var(--wp--preset--font-family--manrope);font-weight: var(--wp--custom--weight--bold);line-height: 1.2;}h1{font-size: clamp(1.75rem, 1.5rem + 1.25vw, 2.5rem);font-weight: var(--wp--custom--weight--heavy);}h2{font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);}h3{font-size: clamp(1.25rem, 1rem + .65vw, 1.5rem);}h4{font-size: clamp(1.125rem, 1rem + .3vw, 1.25rem);font-weight: var(--wp--custom--weight--semibold);}:root :where(.wp-element-button, .wp-block-button__link){background-color: var(--wp--preset--color--orange);border-width: 0;color: var(--wp--preset--color--navy);font-family: var(--wp--preset--font-family--inter);font-size: var(--wp--preset--font-size--body);font-style: inherit;font-weight: var(--wp--custom--weight--semibold);letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-navy-color{color: var(--wp--preset--color--navy) !important;}.has-blue-color{color: var(--wp--preset--color--blue) !important;}.has-orange-color{color: var(--wp--preset--color--orange) !important;}.has-surface-color{color: var(--wp--preset--color--surface) !important;}.has-text-color{color: var(--wp--preset--color--text) !important;}.has-muted-color{color: var(--wp--preset--color--muted) !important;}.has-border-color{color: var(--wp--preset--color--border) !important;}.has-success-color{color: var(--wp--preset--color--success) !important;}.has-warning-color{color: var(--wp--preset--color--warning) !important;}.has-error-color{color: var(--wp--preset--color--error) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-navy-background-color{background-color: var(--wp--preset--color--navy) !important;}.has-blue-background-color{background-color: var(--wp--preset--color--blue) !important;}.has-orange-background-color{background-color: var(--wp--preset--color--orange) !important;}.has-surface-background-color{background-color: var(--wp--preset--color--surface) !important;}.has-text-background-color{background-color: var(--wp--preset--color--text) !important;}.has-muted-background-color{background-color: var(--wp--preset--color--muted) !important;}.has-border-background-color{background-color: var(--wp--preset--color--border) !important;}.has-success-background-color{background-color: var(--wp--preset--color--success) !important;}.has-warning-background-color{background-color: var(--wp--preset--color--warning) !important;}.has-error-background-color{background-color: var(--wp--preset--color--error) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-navy-border-color{border-color: var(--wp--preset--color--navy) !important;}.has-blue-border-color{border-color: var(--wp--preset--color--blue) !important;}.has-orange-border-color{border-color: var(--wp--preset--color--orange) !important;}.has-surface-border-color{border-color: var(--wp--preset--color--surface) !important;}.has-text-border-color{border-color: var(--wp--preset--color--text) !important;}.has-muted-border-color{border-color: var(--wp--preset--color--muted) !important;}.has-border-border-color{border-color: var(--wp--preset--color--border) !important;}.has-success-border-color{border-color: var(--wp--preset--color--success) !important;}.has-warning-border-color{border-color: var(--wp--preset--color--warning) !important;}.has-error-border-color{border-color: var(--wp--preset--color--error) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}.has-caption-font-size{font-size: var(--wp--preset--font-size--caption) !important;}.has-detail-font-size{font-size: var(--wp--preset--font-size--detail) !important;}.has-body-font-size{font-size: var(--wp--preset--font-size--body) !important;}.has-card-title-font-size{font-size: var(--wp--preset--font-size--card-title) !important;}.has-card-price-font-size{font-size: var(--wp--preset--font-size--card-price) !important;}.has-brand-font-size{font-size: var(--wp--preset--font-size--brand) !important;}.has-price-font-size{font-size: var(--wp--preset--font-size--price) !important;}.has-error-code-font-size{font-size: var(--wp--preset--font-size--error-code) !important;}.has-inter-font-family{font-family: var(--wp--preset--font-family--inter) !important;}.has-manrope-font-family{font-family: var(--wp--preset--font-family--manrope) !important;}.has-light-text-shadow{text-shadow: var(--wp--preset--text-shadow--light) !important;}.has-strong-text-shadow{text-shadow: var(--wp--preset--text-shadow--strong) !important;}body { overflow-wrap: anywhere; }
+
+</style>
+<style id="core-block-supports-inline-css">
+.wp-container-core-group-is-layout-b0ffac9c{flex-wrap:nowrap;justify-content:space-between;}.wp-container-core-group-is-layout-5253b711{flex-direction:column;align-items:center;}
+
+</style>
+<style id="wp-block-template-skip-link-inline-css">
+/*! This file is auto-generated */
+.skip-link.screen-reader-text{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute!important;width:1px;word-wrap:normal!important;word-break:normal!important}.skip-link.screen-reader-text:focus{background-color:#eee;clip-path:none;color:#444;display:block;font-size:1em;height:auto;left:5px;line-height:normal;padding:15px 23px 14px;text-decoration:none;top:5px;width:auto;z-index:100000}
+
+</style>
+<link rel="stylesheet" id="motris-favorites-css" href="/motris-demo/wp-content/plugins/motris/favorites.css" media="all">
+<link rel="stylesheet" id="motris-fit-css" href="/motris-demo/wp-content/plugins/motris/compatibility.css" media="all">
+<link rel="stylesheet" id="motris-display-css" href="/motris-demo/wp-content/plugins/motris/catalog-display.css" media="all">
+<link rel="stylesheet" id="motris-filters-css" href="/motris-demo/wp-content/plugins/motris/catalog-filters.css" media="all">
+<link rel="stylesheet" id="motris-compare-css" href="/motris-demo/wp-content/plugins/motris/compare.css" media="all">
+<link rel="stylesheet" id="motris-cart-css" href="/motris-demo/wp-content/plugins/motris/cart.css" media="all">
+<link rel="stylesheet" id="woocommerce-layout-css" href="/motris-demo/wp-content/plugins/woocommerce/assets/css/woocommerce-layout.css" media="all">
+<link rel="stylesheet" id="woocommerce-smallscreen-css" href="/motris-demo/wp-content/plugins/woocommerce/assets/css/woocommerce-smallscreen.css" media="only screen and (max-width: 768px)">
+<link rel="stylesheet" id="woocommerce-general-css" href="/motris-demo/wp-content/plugins/woocommerce/assets/css/woocommerce.css" media="all">
+<style id="woocommerce-inline-inline-css">
+.woocommerce form .form-row .required { visibility: visible; }
+
+</style>
+<link rel="stylesheet" id="motris-base-css" href="/motris-demo/wp-content/themes/motris/assets/base.css" media="all">
+<link rel="stylesheet" id="motris-footer-css" href="/motris-demo/wp-content/themes/motris/assets/footer.css" media="all">
+<link rel="stylesheet" id="motris-header-css" href="/motris-demo/wp-content/themes/motris/assets/header.css" media="all">
+<link rel="stylesheet" id="motris-search-css" href="/motris-demo/wp-content/themes/motris/assets/search.css" media="all">
+<style class="wp-fonts-local">
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url('/motris-demo/wp-content/themes/motris/assets/fonts/inter/inter-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url('/motris-demo/wp-content/themes/motris/assets/fonts/inter/inter-latin-ext-wght-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url('/motris-demo/wp-content/themes/motris/assets/fonts/inter/inter-cyrillic-wght-normal.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url('/motris-demo/wp-content/themes/motris/assets/fonts/manrope/manrope-latin-wght-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url('/motris-demo/wp-content/themes/motris/assets/fonts/manrope/manrope-latin-ext-wght-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url('/motris-demo/wp-content/themes/motris/assets/fonts/manrope/manrope-cyrillic-wght-normal.woff2') format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}
+</style>
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="/motris-demo/demo.css"><link rel="stylesheet" href="/motris-demo/basket.css"></head>
+
+<body class="archive post-type-archive post-type-archive-product wp-embed-responsive wp-theme-motris theme-motris woocommerce-shop woocommerce woocommerce-page woocommerce-uses-block-theme woocommerce-block-theme-has-button-styles woocommerce-no-js">
+
+<a class="skip-link screen-reader-text" id="wp-skip-link" href="#wp--skip-link--target">Перейти к содержимому</a><div class="wp-site-blocks"><header class="wp-block-template-part">
+<div class="motris-header">
+<div class="motris-control"><a class="motris-logo" href="/motris-demo/"><img decoding="async" src="/motris-demo/wp-content/themes/motris/assets/motris.svg" width="481" height="100" alt="MOTRIS — Главная"></a></div>
+<div class="motris-search-slot">
+<form class="motris-search" role="search" autocomplete="off"><input type="search" autocomplete="off" name="s" aria-label="Поиск запчастей" placeholder="Поиск запчастей" value="" required><input type="hidden" name="post_type" value="product"><button type="submit"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path></svg>Найти</button>
+<section class="motris-suggestions" aria-label="Подсказки поиска" aria-live="polite" hidden></section>
+</form>
+</div>
+<div class="motris-control"><button type="button" class="motris-menu-toggle" aria-expanded="false" aria-controls="motris-menu" hidden><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"></path><path d="M5 5l14 14M5 19L19 5"></path></svg>Меню</button></div>
+<div id="motris-menu"><a class="motris-action motris-catalog" href="/motris-demo/catalog/"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"></path></svg><span>Каталог</span></a><a class="motris-action" href="/motris-demo/account/"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="7" r="4"></circle><path d="M4 21v-1a8 6 0 0 1 16 0v1"></path></svg><span>Личный кабинет</span></a><a class="motris-action" href="/motris-demo/cart/"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M2 3h3l2.4 12h11.4L21 7H6"></path><circle cx="9" cy="20" r="1.2"></circle><circle cx="18" cy="20" r="1.2"></circle></svg><span>Корзина</span></a><a class="motris-action" href="/motris-demo/favorites/">Избранное <span data-favorite-count>0</span></a><a class="motris-action" href="/motris-demo/compare/">Сравнение <span data-compare-count>0</span></a>
+<nav class="menu-motris-demo-header-container" aria-label="Основное меню">
+<ul id="menu-motris-demo-header" class="motris-header-menu">
+<li id="menu-item-50" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-50"><a href="/motris-demo/vehicles/">Автомобили</a></li>
+<li id="menu-item-51" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-51"><a href="/motris-demo/brands/">Бренды</a></li>
+<li id="menu-item-52" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-52"><a href="/motris-demo/help/">Помощь в подборе</a></li>
+</ul>
+</nav></div>
+</div>
+
+</header>
+
+
+<main id="wp--skip-link--target" class="wp-block-group is-layout-constrained wp-block-group-is-layout-constrained">
+	<div data-block-name="woocommerce/breadcrumbs" class="woocommerce wc-block-breadcrumbs alignwide has-font-size has-small-font-size wp-block-woocommerce-breadcrumbs"><nav class="woocommerce-breadcrumb" aria-label="Хлебные крошки"><span><a href="/motris-demo/">Главная</a></span> <i aria-hidden="true">›</i> <span aria-current="page">Магазин</span></nav></div>
+
+	<h1 class="alignwide wp-block-query-title">Магазин</h1>
+
+	
+
+	<div data-block-name="woocommerce/store-notices" class="wc-block-store-notices woocommerce alignwide wp-block-woocommerce-store-notices"><div class="woocommerce-notices-wrapper"></div></div>
+
+	
+	<div class="wp-block-group alignwide is-content-justification-space-between is-nowrap is-layout-flex wp-container-core-group-is-layout-b0ffac9c wp-block-group-is-layout-flex">
+		<div data-block-name="woocommerce/product-results-count" class="woocommerce wc-block-product-results-count wp-block-woocommerce-product-results-count"><p class="woocommerce-result-count">
+	Показаны все (16)</p>
+</div>
+			<form style="max-width:100%" autocomplete="off">
+		<select name="orderby" aria-label="Сортировка товаров" style="width:100%;max-width:75vw;min-height:44px">
+							<option value="recommended" selected>По умолчанию (рекомендованные)</option>
+							<option value="popularity">По популярности</option>
+							<option value="price">По возрастанию цены</option>
+							<option value="price-desc">По убыванию цены</option>
+							<option value="rating">По рейтингу покупателей</option>
+							<option value="date">По новизне поступления</option>
+							<option value="discount">По размеру скидки</option>
+							<option value="delivery">По сроку поставки</option>
+							<option value="stock">Сначала товары в наличии</option>
+							<option value="original">Сначала оригинальные запчасти</option>
+							<option value="relevance">По релевантности поисковому запросу</option>
+					</select>
+		</form>
+	
+	</div>
+	
+		<form class="motris-filters" aria-label="Фильтры каталога" autocomplete="off">
+		<input type="hidden" name="page_id" value="5"><input type="hidden" name="per_page" value="24">				<details open>
+		<summary>Фильтры</summary>
+		<div class="motris-facets">
+		<fieldset>
+		<legend>Цена</legend>
+		<label>Цена от <input type="number" min="0" step="any" name="mf_min" value=""></label>
+		<label>Цена до <input type="number" min="0" step="any" name="mf_max" value=""></label>
+		<button type="button" hidden data-clear aria-label="Сбросить цену">Сбросить</button>
+		</fieldset>
+					<fieldset>
+				<legend>Производитель</legend>
+									<label><input type="checkbox" name="mf[3de143fcac61][]" value="Asterline"> Asterline</label>
+									<label><input type="checkbox" name="mf[3de143fcac61][]" value="Mirox"> Mirox</label>
+									<label><input type="checkbox" name="mf[3de143fcac61][]" value="Nordvale"> Nordvale</label>
+									<label><input type="checkbox" name="mf[3de143fcac61][]" value="Voltera"> Voltera</label>
+								<button type="button" hidden data-clear aria-label="Сбросить Производитель">Сбросить</button>
+			</fieldset>
+					<fieldset>
+				<legend>Тип детали</legend>
+									<label><input type="checkbox" name="mf[e66a2f7b806b][]" value="Аналог"> Аналог</label>
+								<button type="button" hidden data-clear aria-label="Сбросить Тип детали">Сбросить</button>
+			</fieldset>
+					<fieldset>
+				<legend>Ценовой сегмент</legend>
+									<label><input type="checkbox" name="mf[6a4c7d87d79b][]" value="Стандартный аналог"> Средний · Стандартный аналог</label>
+									<label><input type="checkbox" name="mf[6a4c7d87d79b][]" value="Премиальный аналог"> Премиум · Премиальный аналог</label>
+								<button type="button" hidden data-clear aria-label="Сбросить Ценовой сегмент">Сбросить</button>
+			</fieldset>
+					<fieldset>
+				<legend>Наличие</legend>
+									<label><input type="checkbox" name="mf[143e9842e012][]" value="На своём складе"> На своём складе</label>
+								<button type="button" hidden data-clear aria-label="Сбросить Наличие">Сбросить</button>
+			</fieldset>
+					<fieldset>
+				<legend>Акция</legend>
+									<label><input type="checkbox" name="mf[df0d499334e6][]" value="Со скидкой"> Со скидкой</label>
+								<button type="button" hidden data-clear aria-label="Сбросить Акция">Сбросить</button>
+			</fieldset>
+					<fieldset>
+				<legend>Выбор магазина</legend>
+									<label><input type="checkbox" name="mf[1e8a66a1058d][]" value="Рекомендуем"> Рекомендуем</label>
+								<button type="button" hidden data-clear aria-label="Сбросить Выбор магазина">Сбросить</button>
+			</fieldset>
+				</div>
+		<button type="submit">Применить</button>
+		</details>
+		<button type="button" hidden data-clear>Сбросить всё</button>
+		<output tabindex="-1">Найдено товаров: 16</output>
+	</form>
+		<div class="motris-display alignwide">		<div class="wc-block-components-notices alignwide">
+			</div>
+		
+		<button type="button" data-view="grid" aria-pressed="true">Плитка</button>
+		<button type="button" data-view="list" aria-pressed="false">Список</button>
+		<span>На странице</span>
+					<a href="/motris-demo/catalog/?per_page=12" aria-label="12 на странице">12</a>
+					<a href="/motris-demo/catalog/?per_page=24" aria-label="24 на странице" aria-current="true">24</a>
+					<a href="/motris-demo/catalog/?per_page=48" aria-label="48 на странице">48</a>
+			</div>
+	
+	<div data-block-name="woocommerce/product-collection" data-converted-from-products="false" data-dimensions='{"widthType":"fill","fixedWidth":""}' data-display-layout='{"type":"flex","columns":3,"shrinkColumns":true}' data-is-inherited="1" data-query-id="0" data-tag-name="div" class="wp-block-woocommerce-product-collection alignwide is-layout-flow wp-block-woocommerce-product-collection-is-layout-flow">
+		<ul data-block-name="woocommerce/product-template" data-is-inherited="1" class="wc-block-product-template__responsive columns-3 wc-block-product-template wp-block-woocommerce-product-template is-layout-flow wp-block-woocommerce-product-template-is-layout-flow"><li class="wc-block-product post-20 product type-product status-publish has-post-thumbnail product_brand-nordvale product_cat-oil-filters first instock featured shipping-taxable purchasable product-type-simple">
+					
+		<div data-block-name="woocommerce/product-image" data-image-sizing="thumbnail" data-is-inherited="1" data-show-sale-badge="false" class="wc-block-components-product-image wc-block-grid__product-image wc-block-components-product-image--aspect-ratio-1-1 wp-block-woocommerce-product-image"><a href="/motris-demo/product/demo-02/"><img width="313" height="313" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-2.jpg" class="attachment-large size-large" alt="Масляный фильтр для Hyundai Solaris II" data-testid="product-image" data-image-id="73" style="object-fit:cover;aspect-ratio:1/1;" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-2.jpg 313w, /motris-demo/wp-content/uploads/2026/12/motris-demo-2-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-2-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-2-100x100.jpg 100w" sizes="auto, (max-width: 313px) 100vw, 313px"><div class="wc-block-components-product-image__inner-container" style="">
+			
+		</div></a></div>
+		<h2 style="line-height:1.4" class="has-text-align-center wp-block-post-title has-medium-font-size"><a href="/motris-demo/product/demo-02/" target="_self">Масляный фильтр для Hyundai Solaris II</a></h2>
+		<div data-block-name="woocommerce/product-price" data-font-size="small" data-is-inherited="1" data-style='{"spacing":{"margin":{"bottom":"1rem"}}}' data-text-align="center" style="margin-bottom:1rem" class="wp-block-woocommerce-product-price"><div class="wc-block-components-product-price wc-block-grid__product-price has-font-size has-small-font-size has-text-align-center" style="">
+					<span class="woocommerce-Price-amount amount"><bdi>760 <span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">₽</span></bdi></span>
+				</div></div>
+			<div class="motris-card">
+		<div class="motris-labels">
+							<span>Аналог</span>
+										<span>Рекомендуем</span>
+											</div>
+		<div>Nordvale · Артикул <span class="sku">DEMO-02</span></div>
+		<div><span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 12 шт.</span> · Срок поставки — уточните</div>
+		<span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Уточните характеристики автомобиля</span>		<div>Рейтинг — · Отзывов — 0</div>
+		<button class="motris-quick" type="button" aria-haspopup="dialog">Быстрый просмотр</button>
+		<dialog class="motris-preview" aria-label="Масляный фильтр для Hyundai Solaris II">
+			<form method="dialog"><button>Закрыть</button></form>
+			<h3>Масляный фильтр для Hyundai Solaris II</h3>
+			<img width="300" height="300" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-2-300x300.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Масляный фильтр для Hyundai Solaris II" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-2-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-2-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-2-100x100.jpg 100w, /motris-demo/wp-content/uploads/2026/12/motris-demo-2.jpg 313w" sizes="auto, (max-width: 300px) 100vw, 300px">			<p><span class="woocommerce-Price-amount amount">760 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span> · <span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 12 шт.</span></p>
+			<p>Демонстрационный товар. Применяемость указана для примера.</p>
+			<a href="/motris-demo/product/demo-02/">К товару</a>
+		</dialog>
+		<button type="button" data-motris-favorite="20" data-price="760">В избранное</button><button type="button" data-compare="20">Сравнить</button>	</div>
+	<div class="motris-specs">
+			</div>
+		<form class="motris-buy" autocomplete="off">
+									<input type="number" aria-label="Количество" name="quantity" required value="1" min="1" max="12">
+				<button type="submit" name="add-to-cart" value="20">В корзину</button>
+	</form>
+	
+		
+				</li><li class="wc-block-product post-21 product type-product status-publish has-post-thumbnail product_brand-asterline product_cat-brake-discs  instock featured shipping-taxable purchasable product-type-simple">
+					
+		<div data-block-name="woocommerce/product-image" data-image-sizing="thumbnail" data-is-inherited="1" data-show-sale-badge="false" class="wc-block-components-product-image wc-block-grid__product-image wc-block-components-product-image--aspect-ratio-1-1 wp-block-woocommerce-product-image"><a href="/motris-demo/product/demo-03/"><img width="313" height="313" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-3.jpg" class="attachment-large size-large" alt="Тормозной диск передний для Kia Rio IV" data-testid="product-image" data-image-id="74" style="object-fit:cover;aspect-ratio:1/1;" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-3.jpg 313w, /motris-demo/wp-content/uploads/2026/12/motris-demo-3-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-3-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-3-100x100.jpg 100w" sizes="auto, (max-width: 313px) 100vw, 313px"><div class="wc-block-components-product-image__inner-container" style="">
+			
+		</div></a></div>
+		<h2 style="line-height:1.4" class="has-text-align-center wp-block-post-title has-medium-font-size"><a href="/motris-demo/product/demo-03/" target="_self">Тормозной диск передний для Kia Rio IV</a></h2>
+		<div data-block-name="woocommerce/product-price" data-font-size="small" data-is-inherited="1" data-style='{"spacing":{"margin":{"bottom":"1rem"}}}' data-text-align="center" style="margin-bottom:1rem" class="wp-block-woocommerce-product-price"><div class="wc-block-components-product-price wc-block-grid__product-price has-font-size has-small-font-size has-text-align-center" style="">
+					<span class="woocommerce-Price-amount amount"><bdi>3 890 <span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">₽</span></bdi></span>
+				</div></div>
+			<div class="motris-card">
+		<div class="motris-labels">
+							<span>Аналог</span>
+										<span>Рекомендуем</span>
+											</div>
+		<div>Asterline · Артикул <span class="sku">DEMO-03</span></div>
+		<div><span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 19 шт.</span> · Срок поставки — уточните</div>
+		<span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Уточните характеристики автомобиля</span>		<div>Рейтинг — · Отзывов — 0</div>
+		<button class="motris-quick" type="button" aria-haspopup="dialog">Быстрый просмотр</button>
+		<dialog class="motris-preview" aria-label="Тормозной диск передний для Kia Rio IV">
+			<form method="dialog"><button>Закрыть</button></form>
+			<h3>Тормозной диск передний для Kia Rio IV</h3>
+			<img width="300" height="300" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-3-300x300.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Тормозной диск передний для Kia Rio IV" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-3-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-3-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-3-100x100.jpg 100w, /motris-demo/wp-content/uploads/2026/12/motris-demo-3.jpg 313w" sizes="auto, (max-width: 300px) 100vw, 300px">			<p><span class="woocommerce-Price-amount amount">3 890 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span> · <span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 19 шт.</span></p>
+			<p>Демонстрационный товар. Применяемость указана для примера.</p>
+			<a href="/motris-demo/product/demo-03/">К товару</a>
+		</dialog>
+		<button type="button" data-motris-favorite="21" data-price="3890">В избранное</button><button type="button" data-compare="21">Сравнить</button>	</div>
+	<div class="motris-specs">
+			</div>
+		<form class="motris-buy" autocomplete="off">
+									<input type="number" aria-label="Количество" name="quantity" required value="1" min="1" max="19">
+				<button type="submit" name="add-to-cart" value="21">В корзину</button>
+	</form>
+	
+		
+				</li><li class="wc-block-product post-26 product type-product status-publish has-post-thumbnail product_brand-mirox product_cat-engine-oil  instock featured shipping-taxable purchasable product-type-simple">
+					
+		<div data-block-name="woocommerce/product-image" data-image-sizing="thumbnail" data-is-inherited="1" data-show-sale-badge="false" class="wc-block-components-product-image wc-block-grid__product-image wc-block-components-product-image--aspect-ratio-1-1 wp-block-woocommerce-product-image"><a href="/motris-demo/product/demo-08/"><img width="313" height="313" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-8.jpg" class="attachment-large size-large" alt="Моторное масло 5W-20, синтетическое, 1 л" data-testid="product-image" data-image-id="79" style="object-fit:cover;aspect-ratio:1/1;" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-8.jpg 313w, /motris-demo/wp-content/uploads/2026/12/motris-demo-8-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-8-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-8-100x100.jpg 100w" sizes="auto, (max-width: 313px) 100vw, 313px"><div class="wc-block-components-product-image__inner-container" style="">
+			
+		</div></a></div>
+		<h2 style="line-height:1.4" class="has-text-align-center wp-block-post-title has-medium-font-size"><a href="/motris-demo/product/demo-08/" target="_self">Моторное масло 5W-20, синтетическое, 1 л</a></h2>
+		<div data-block-name="woocommerce/product-price" data-font-size="small" data-is-inherited="1" data-style='{"spacing":{"margin":{"bottom":"1rem"}}}' data-text-align="center" style="margin-bottom:1rem" class="wp-block-woocommerce-product-price"><div class="wc-block-components-product-price wc-block-grid__product-price has-font-size has-small-font-size has-text-align-center" style="">
+					<span class="woocommerce-Price-amount amount"><bdi>1 090 <span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">₽</span></bdi></span>
+				</div></div>
+			<div class="motris-card">
+		<div class="motris-labels">
+							<span>Аналог</span>
+										<span>Рекомендуем</span>
+											</div>
+		<div>Mirox · Артикул <span class="sku">DEMO-08</span></div>
+		<div><span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 25 шт.</span> · Срок поставки — уточните</div>
+		<span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Уточните характеристики автомобиля</span>		<div>Рейтинг — · Отзывов — 0</div>
+		<button class="motris-quick" type="button" aria-haspopup="dialog">Быстрый просмотр</button>
+		<dialog class="motris-preview" aria-label="Моторное масло 5W-20, синтетическое, 1 л">
+			<form method="dialog"><button>Закрыть</button></form>
+			<h3>Моторное масло 5W-20, синтетическое, 1 л</h3>
+			<img width="300" height="300" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-8-300x300.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Моторное масло 5W-20, синтетическое, 1 л" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-8-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-8-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-8-100x100.jpg 100w, /motris-demo/wp-content/uploads/2026/12/motris-demo-8.jpg 313w" sizes="auto, (max-width: 300px) 100vw, 300px">			<p><span class="woocommerce-Price-amount amount">1 090 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span> · <span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 25 шт.</span></p>
+			<p>Демонстрационный товар. Применяемость указана для примера.</p>
+			<a href="/motris-demo/product/demo-08/">К товару</a>
+		</dialog>
+		<button type="button" data-motris-favorite="26" data-price="1090">В избранное</button><button type="button" data-compare="26">Сравнить</button>	</div>
+	<div class="motris-specs">
+			</div>
+		<form class="motris-buy" autocomplete="off">
+									<input type="number" aria-label="Количество" name="quantity" required value="1" min="1" max="25">
+				<button type="submit" name="add-to-cart" value="26">В корзину</button>
+	</form>
+	
+		
+				</li><li class="wc-block-product post-29 product type-product status-publish has-post-thumbnail product_brand-asterline product_cat-shock-absorbers last instock featured shipping-taxable purchasable product-type-simple">
+					
+		<div data-block-name="woocommerce/product-image" data-image-sizing="thumbnail" data-is-inherited="1" data-show-sale-badge="false" class="wc-block-components-product-image wc-block-grid__product-image wc-block-components-product-image--aspect-ratio-1-1 wp-block-woocommerce-product-image"><a href="/motris-demo/product/demo-11/"><img width="313" height="313" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-11.jpg" class="attachment-large size-large" alt="Амортизатор задний для Kia Rio IV" data-testid="product-image" data-image-id="82" style="object-fit:cover;aspect-ratio:1/1;" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-11.jpg 313w, /motris-demo/wp-content/uploads/2026/12/motris-demo-11-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-11-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-11-100x100.jpg 100w" sizes="auto, (max-width: 313px) 100vw, 313px"><div class="wc-block-components-product-image__inner-container" style="">
+			
+		</div></a></div>
+		<h2 style="line-height:1.4" class="has-text-align-center wp-block-post-title has-medium-font-size"><a href="/motris-demo/product/demo-11/" target="_self">Амортизатор задний для Kia Rio IV</a></h2>
+		<div data-block-name="woocommerce/product-price" data-font-size="small" data-is-inherited="1" data-style='{"spacing":{"margin":{"bottom":"1rem"}}}' data-text-align="center" style="margin-bottom:1rem" class="wp-block-woocommerce-product-price"><div class="wc-block-components-product-price wc-block-grid__product-price has-font-size has-small-font-size has-text-align-center" style="">
+					<span class="woocommerce-Price-amount amount"><bdi>4 290 <span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">₽</span></bdi></span>
+				</div></div>
+			<div class="motris-card">
+		<div class="motris-labels">
+							<span>Аналог</span>
+										<span>Рекомендуем</span>
+											</div>
+		<div>Asterline · Артикул <span class="sku">DEMO-11</span></div>
+		<div><span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 17 шт.</span> · Срок поставки — уточните</div>
+		<span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Уточните характеристики автомобиля</span>		<div>Рейтинг — · Отзывов — 0</div>
+		<button class="motris-quick" type="button" aria-haspopup="dialog">Быстрый просмотр</button>
+		<dialog class="motris-preview" aria-label="Амортизатор задний для Kia Rio IV">
+			<form method="dialog"><button>Закрыть</button></form>
+			<h3>Амортизатор задний для Kia Rio IV</h3>
+			<img width="300" height="300" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-11-300x300.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Амортизатор задний для Kia Rio IV" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-11-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-11-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-11-100x100.jpg 100w, /motris-demo/wp-content/uploads/2026/12/motris-demo-11.jpg 313w" sizes="auto, (max-width: 300px) 100vw, 300px">			<p><span class="woocommerce-Price-amount amount">4 290 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span> · <span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 17 шт.</span></p>
+			<p>Демонстрационный товар. Применяемость указана для примера.</p>
+			<a href="/motris-demo/product/demo-11/">К товару</a>
+		</dialog>
+		<button type="button" data-motris-favorite="29" data-price="4290">В избранное</button><button type="button" data-compare="29">Сравнить</button>	</div>
+	<div class="motris-specs">
+			</div>
+		<form class="motris-buy" autocomplete="off">
+									<input type="number" aria-label="Количество" name="quantity" required value="1" min="1" max="17">
+				<button type="submit" name="add-to-cart" value="29">В корзину</button>
+	</form>
+	
+		
+				</li><li class="wc-block-product post-23 product type-product status-publish has-post-thumbnail product_brand-voltera product_cat-spark-plugs first instock shipping-taxable purchasable product-type-simple">
+					
+		<div data-block-name="woocommerce/product-image" data-image-sizing="thumbnail" data-is-inherited="1" data-show-sale-badge="false" class="wc-block-components-product-image wc-block-grid__product-image wc-block-components-product-image--aspect-ratio-1-1 wp-block-woocommerce-product-image"><a href="/motris-demo/product/demo-05/"><img width="313" height="313" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-5.jpg" class="attachment-large size-large" alt="Свеча зажигания никелевая 1.4 MPI" data-testid="product-image" data-image-id="76" style="object-fit:cover;aspect-ratio:1/1;" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-5.jpg 313w, /motris-demo/wp-content/uploads/2026/12/motris-demo-5-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-5-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-5-100x100.jpg 100w" sizes="auto, (max-width: 313px) 100vw, 313px"><div class="wc-block-components-product-image__inner-container" style="">
+			
+		</div></a></div>
+		<h2 style="line-height:1.4" class="has-text-align-center wp-block-post-title has-medium-font-size"><a href="/motris-demo/product/demo-05/" target="_self">Свеча зажигания никелевая 1.4 MPI</a></h2>
+		<div data-block-name="woocommerce/product-price" data-font-size="small" data-is-inherited="1" data-style='{"spacing":{"margin":{"bottom":"1rem"}}}' data-text-align="center" style="margin-bottom:1rem" class="wp-block-woocommerce-product-price"><div class="wc-block-components-product-price wc-block-grid__product-price has-font-size has-small-font-size has-text-align-center" style="">
+					<span class="woocommerce-Price-amount amount"><bdi>450 <span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">₽</span></bdi></span>
+				</div></div>
+			<div class="motris-card">
+		<div class="motris-labels">
+							<span>Аналог</span>
+									<span>Хит</span>					</div>
+		<div>Voltera · Артикул <span class="sku">DEMO-05</span></div>
+		<div><span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 33 шт.</span> · Срок поставки — уточните</div>
+		<span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Уточните характеристики автомобиля</span>		<div>Рейтинг — · Отзывов — 0</div>
+		<button class="motris-quick" type="button" aria-haspopup="dialog">Быстрый просмотр</button>
+		<dialog class="motris-preview" aria-label="Свеча зажигания никелевая 1.4 MPI">
+			<form method="dialog"><button>Закрыть</button></form>
+			<h3>Свеча зажигания никелевая 1.4 MPI</h3>
+			<img width="300" height="300" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-5-300x300.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Свеча зажигания никелевая 1.4 MPI" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-5-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-5-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-5-100x100.jpg 100w, /motris-demo/wp-content/uploads/2026/12/motris-demo-5.jpg 313w" sizes="auto, (max-width: 300px) 100vw, 300px">			<p><span class="woocommerce-Price-amount amount">450 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span> · <span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 33 шт.</span></p>
+			<p>Демонстрационный товар. Применяемость указана для примера.</p>
+			<a href="/motris-demo/product/demo-05/">К товару</a>
+		</dialog>
+		<button type="button" data-motris-favorite="23" data-price="450">В избранное</button><button type="button" data-compare="23">Сравнить</button>	</div>
+	<div class="motris-specs">
+			</div>
+		<form class="motris-buy" autocomplete="off">
+									<input type="number" aria-label="Количество" name="quantity" required value="1" min="1" max="33">
+				<button type="submit" name="add-to-cart" value="23">В корзину</button>
+	</form>
+	
+		
+				</li><li class="wc-block-product post-27 product type-product status-publish has-post-thumbnail product_brand-nordvale product_cat-air-filters  instock shipping-taxable purchasable product-type-simple">
+					
+		<div data-block-name="woocommerce/product-image" data-image-sizing="thumbnail" data-is-inherited="1" data-show-sale-badge="false" class="wc-block-components-product-image wc-block-grid__product-image wc-block-components-product-image--aspect-ratio-1-1 wp-block-woocommerce-product-image"><a href="/motris-demo/product/demo-09/"><img width="313" height="313" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-9.jpg" class="attachment-large size-large" alt="Воздушный фильтр двигателя Kia Rio IV" data-testid="product-image" data-image-id="80" style="object-fit:cover;aspect-ratio:1/1;" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-9.jpg 313w, /motris-demo/wp-content/uploads/2026/12/motris-demo-9-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-9-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-9-100x100.jpg 100w" sizes="auto, (max-width: 313px) 100vw, 313px"><div class="wc-block-components-product-image__inner-container" style="">
+			
+		</div></a></div>
+		<h2 style="line-height:1.4" class="has-text-align-center wp-block-post-title has-medium-font-size"><a href="/motris-demo/product/demo-09/" target="_self">Воздушный фильтр двигателя Kia Rio IV</a></h2>
+		<div data-block-name="woocommerce/product-price" data-font-size="small" data-is-inherited="1" data-style='{"spacing":{"margin":{"bottom":"1rem"}}}' data-text-align="center" style="margin-bottom:1rem" class="wp-block-woocommerce-product-price"><div class="wc-block-components-product-price wc-block-grid__product-price has-font-size has-small-font-size has-text-align-center" style="">
+					<span class="woocommerce-Price-amount amount"><bdi>890 <span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">₽</span></bdi></span>
+				</div></div>
+			<div class="motris-card">
+		<div class="motris-labels">
+							<span>Аналог</span>
+									<span>Хит</span>					</div>
+		<div>Nordvale · Артикул <span class="sku">DEMO-09</span></div>
+		<div><span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 32 шт.</span> · Срок поставки — уточните</div>
+		<span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Уточните характеристики автомобиля</span>		<div>Рейтинг — · Отзывов — 0</div>
+		<button class="motris-quick" type="button" aria-haspopup="dialog">Быстрый просмотр</button>
+		<dialog class="motris-preview" aria-label="Воздушный фильтр двигателя Kia Rio IV">
+			<form method="dialog"><button>Закрыть</button></form>
+			<h3>Воздушный фильтр двигателя Kia Rio IV</h3>
+			<img width="300" height="300" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-9-300x300.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Воздушный фильтр двигателя Kia Rio IV" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-9-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-9-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-9-100x100.jpg 100w, /motris-demo/wp-content/uploads/2026/12/motris-demo-9.jpg 313w" sizes="auto, (max-width: 300px) 100vw, 300px">			<p><span class="woocommerce-Price-amount amount">890 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span> · <span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 32 шт.</span></p>
+			<p>Демонстрационный товар. Применяемость указана для примера.</p>
+			<a href="/motris-demo/product/demo-09/">К товару</a>
+		</dialog>
+		<button type="button" data-motris-favorite="27" data-price="890">В избранное</button><button type="button" data-compare="27">Сравнить</button>	</div>
+	<div class="motris-specs">
+			</div>
+		<form class="motris-buy" autocomplete="off">
+									<input type="number" aria-label="Количество" name="quantity" required value="1" min="1" max="32">
+				<button type="submit" name="add-to-cart" value="27">В корзину</button>
+	</form>
+	
+		
+				</li><li class="wc-block-product post-30 product type-product status-publish has-post-thumbnail product_brand-asterline product_cat-shock-absorbers  instock shipping-taxable purchasable product-type-simple">
+					
+		<div data-block-name="woocommerce/product-image" data-image-sizing="thumbnail" data-is-inherited="1" data-show-sale-badge="false" class="wc-block-components-product-image wc-block-grid__product-image wc-block-components-product-image--aspect-ratio-1-1 wp-block-woocommerce-product-image"><a href="/motris-demo/product/demo-12/"><img width="313" height="313" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-12.jpg" class="attachment-large size-large" alt="Амортизатор передний левый для Hyundai Solaris II" data-testid="product-image" data-image-id="83" style="object-fit:cover;aspect-ratio:1/1;" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-12.jpg 313w, /motris-demo/wp-content/uploads/2026/12/motris-demo-12-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-12-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-12-100x100.jpg 100w" sizes="auto, (max-width: 313px) 100vw, 313px"><div class="wc-block-components-product-image__inner-container" style="">
+			
+		</div></a></div>
+		<h2 style="line-height:1.4" class="has-text-align-center wp-block-post-title has-medium-font-size"><a href="/motris-demo/product/demo-12/" target="_self">Амортизатор передний левый для Hyundai Solaris II</a></h2>
+		<div data-block-name="woocommerce/product-price" data-font-size="small" data-is-inherited="1" data-style='{"spacing":{"margin":{"bottom":"1rem"}}}' data-text-align="center" style="margin-bottom:1rem" class="wp-block-woocommerce-product-price"><div class="wc-block-components-product-price wc-block-grid__product-price has-font-size has-small-font-size has-text-align-center" style="">
+					<span class="woocommerce-Price-amount amount"><bdi>6 450 <span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">₽</span></bdi></span>
+				</div></div>
+			<div class="motris-card">
+		<div class="motris-labels">
+							<span>Аналог</span>
+									<span>Хит</span>					</div>
+		<div>Asterline · Артикул <span class="sku">DEMO-12</span></div>
+		<div><span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 24 шт.</span> · Срок поставки — уточните</div>
+		<span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Уточните характеристики автомобиля</span>		<div>Рейтинг — · Отзывов — 0</div>
+		<button class="motris-quick" type="button" aria-haspopup="dialog">Быстрый просмотр</button>
+		<dialog class="motris-preview" aria-label="Амортизатор передний левый для Hyundai Solaris II">
+			<form method="dialog"><button>Закрыть</button></form>
+			<h3>Амортизатор передний левый для Hyundai Solaris II</h3>
+			<img width="300" height="300" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-12-300x300.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Амортизатор передний левый для Hyundai Solaris II" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-12-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-12-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-12-100x100.jpg 100w, /motris-demo/wp-content/uploads/2026/12/motris-demo-12.jpg 313w" sizes="auto, (max-width: 300px) 100vw, 300px">			<p><span class="woocommerce-Price-amount amount">6 450 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span> · <span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 24 шт.</span></p>
+			<p>Демонстрационный товар. Применяемость указана для примера.</p>
+			<a href="/motris-demo/product/demo-12/">К товару</a>
+		</dialog>
+		<button type="button" data-motris-favorite="30" data-price="6450">В избранное</button><button type="button" data-compare="30">Сравнить</button>	</div>
+	<div class="motris-specs">
+			</div>
+		<form class="motris-buy" autocomplete="off">
+									<input type="number" aria-label="Количество" name="quantity" required value="1" min="1" max="24">
+				<button type="submit" name="add-to-cart" value="30">В корзину</button>
+	</form>
+	
+		
+				</li><li class="wc-block-product post-31 product type-product status-publish has-post-thumbnail product_brand-voltera product_cat-brake-pads last instock shipping-taxable purchasable product-type-simple">
+					
+		<div data-block-name="woocommerce/product-image" data-image-sizing="thumbnail" data-is-inherited="1" data-show-sale-badge="false" class="wc-block-components-product-image wc-block-grid__product-image wc-block-components-product-image--aspect-ratio-1-1 wp-block-woocommerce-product-image"><a href="/motris-demo/product/demo-13/"><img width="313" height="313" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-13.jpg" class="attachment-large size-large" alt="Тормозные колодки передние для Kia Rio IV, комплект" data-testid="product-image" data-image-id="84" style="object-fit:cover;aspect-ratio:1/1;" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-13.jpg 313w, /motris-demo/wp-content/uploads/2026/12/motris-demo-13-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-13-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-13-100x100.jpg 100w" sizes="auto, (max-width: 313px) 100vw, 313px"><div class="wc-block-components-product-image__inner-container" style="">
+			
+		</div></a></div>
+		<h2 style="line-height:1.4" class="has-text-align-center wp-block-post-title has-medium-font-size"><a href="/motris-demo/product/demo-13/" target="_self">Тормозные колодки передние для Kia Rio IV, комплект</a></h2>
+		<div data-block-name="woocommerce/product-price" data-font-size="small" data-is-inherited="1" data-style='{"spacing":{"margin":{"bottom":"1rem"}}}' data-text-align="center" style="margin-bottom:1rem" class="wp-block-woocommerce-product-price"><div class="wc-block-components-product-price wc-block-grid__product-price has-font-size has-small-font-size has-text-align-center" style="">
+					<span class="woocommerce-Price-amount amount"><bdi>2 390 <span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">₽</span></bdi></span>
+				</div></div>
+			<div class="motris-card">
+		<div class="motris-labels">
+							<span>Аналог</span>
+									<span>Хит</span>					</div>
+		<div>Voltera · Артикул <span class="sku">DEMO-13</span></div>
+		<div><span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 31 шт.</span> · Срок поставки — уточните</div>
+		<span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Уточните характеристики автомобиля</span>		<div>Рейтинг — · Отзывов — 0</div>
+		<button class="motris-quick" type="button" aria-haspopup="dialog">Быстрый просмотр</button>
+		<dialog class="motris-preview" aria-label="Тормозные колодки передние для Kia Rio IV, комплект">
+			<form method="dialog"><button>Закрыть</button></form>
+			<h3>Тормозные колодки передние для Kia Rio IV, комплект</h3>
+			<img width="300" height="300" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-13-300x300.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Тормозные колодки передние для Kia Rio IV, комплект" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-13-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-13-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-13-100x100.jpg 100w, /motris-demo/wp-content/uploads/2026/12/motris-demo-13.jpg 313w" sizes="auto, (max-width: 300px) 100vw, 300px">			<p><span class="woocommerce-Price-amount amount">2 390 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span> · <span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 31 шт.</span></p>
+			<p>Демонстрационный товар. Применяемость указана для примера.</p>
+			<a href="/motris-demo/product/demo-13/">К товару</a>
+		</dialog>
+		<button type="button" data-motris-favorite="31" data-price="2390">В избранное</button><button type="button" data-compare="31">Сравнить</button>	</div>
+	<div class="motris-specs">
+			</div>
+		<form class="motris-buy" autocomplete="off">
+									<input type="number" aria-label="Количество" name="quantity" required value="1" min="1" max="31">
+				<button type="submit" name="add-to-cart" value="31">В корзину</button>
+	</form>
+	
+		
+				</li><li class="wc-block-product post-19 product type-product status-publish has-post-thumbnail product_brand-nordvale product_cat-oil-filters product_cat-motris-service first instock sale shipping-taxable purchasable product-type-simple">
+					
+		<div data-block-name="woocommerce/product-image" data-image-sizing="thumbnail" data-is-inherited="1" data-show-sale-badge="false" class="wc-block-components-product-image wc-block-grid__product-image wc-block-components-product-image--aspect-ratio-1-1 wp-block-woocommerce-product-image"><a href="/motris-demo/product/demo-01/"><img width="313" height="313" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-1.jpg" class="attachment-large size-large" alt="Масляный фильтр для Kia Rio IV" data-testid="product-image" data-image-id="72" style="object-fit:cover;aspect-ratio:1/1;" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-1.jpg 313w, /motris-demo/wp-content/uploads/2026/12/motris-demo-1-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-1-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-1-100x100.jpg 100w" sizes="auto, (max-width: 313px) 100vw, 313px"><div class="wc-block-components-product-image__inner-container" style="">
+			<div data-block-name="woocommerce/product-sale-badge" data-is-inherited="1" class="alignright wp-block-woocommerce-product-sale-badge"><div class="wc-block-components-product-sale-badge alignright wc-block-components-product-sale-badge--align-right" style=""><span class="wc-block-components-product-sale-badge__text" aria-hidden="true">Распродажа</span><span class="screen-reader-text">Товар со скидкой: Распродажа</span></div></div>
+		</div></a></div>
+		<h2 style="line-height:1.4" class="has-text-align-center wp-block-post-title has-medium-font-size"><a href="/motris-demo/product/demo-01/" target="_self">Масляный фильтр для Kia Rio IV</a></h2>
+		<div data-block-name="woocommerce/product-price" data-font-size="small" data-is-inherited="1" data-style='{"spacing":{"margin":{"bottom":"1rem"}}}' data-text-align="center" style="margin-bottom:1rem" class="wp-block-woocommerce-product-price"><div class="wc-block-components-product-price wc-block-grid__product-price has-font-size has-small-font-size has-text-align-center" style="">
+					<del aria-hidden="true"><span class="woocommerce-Price-amount amount"><bdi>690 <span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">₽</span></bdi></span></del> <span class="screen-reader-text">Первоначальная цена составляла 690 ₽.</span><ins aria-hidden="true"><span class="woocommerce-Price-amount amount"><bdi>550 <span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">₽</span></bdi></span></ins><span class="screen-reader-text">Текущая цена: 550 ₽.</span>
+				</div></div>
+			<div class="motris-card">
+		<div class="motris-labels">
+							<span>Аналог</span>
+									<span>Хит</span>							<span>Акция −20%</span>
+					</div>
+		<div>Nordvale · Артикул <span class="sku">DEMO-01</span></div>
+		<div><span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 4 шт.</span> · Срок поставки — уточните</div>
+		<span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Уточните характеристики автомобиля</span>		<div>Рейтинг — · Отзывов — 0</div>
+		<button class="motris-quick" type="button" aria-haspopup="dialog">Быстрый просмотр</button>
+		<dialog class="motris-preview" aria-label="Масляный фильтр для Kia Rio IV">
+			<form method="dialog"><button>Закрыть</button></form>
+			<h3>Масляный фильтр для Kia Rio IV</h3>
+			<img width="300" height="300" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-1-300x300.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Масляный фильтр для Kia Rio IV" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-1-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-1-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-1-100x100.jpg 100w, /motris-demo/wp-content/uploads/2026/12/motris-demo-1.jpg 313w" sizes="auto, (max-width: 300px) 100vw, 300px">			<p><del aria-hidden="true"><span class="woocommerce-Price-amount amount">690 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></del> <span class="screen-reader-text">Первоначальная цена составляла 690 ₽.</span><ins aria-hidden="true"><span class="woocommerce-Price-amount amount">550 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></ins><span class="screen-reader-text">Текущая цена: 550 ₽.</span> · <span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 4 шт.</span></p>
+			<p>Демонстрационный товар. Применяемость указана для примера.</p>
+			<a href="/motris-demo/product/demo-01/">К товару</a>
+		</dialog>
+		<button type="button" data-motris-favorite="19" data-price="550">В избранное</button><button type="button" data-compare="19">Сравнить</button>	</div>
+	<div class="motris-specs">
+			</div>
+		<form class="motris-buy" autocomplete="off">
+									<input type="number" aria-label="Количество" name="quantity" required value="1" min="1" max="4">
+				<button type="submit" name="add-to-cart" value="19">В корзину</button>
+	</form>
+	
+		
+				</li><li class="wc-block-product post-22 product type-product status-publish has-post-thumbnail product_brand-asterline product_cat-brake-discs  instock sale shipping-taxable purchasable product-type-simple">
+					
+		<div data-block-name="woocommerce/product-image" data-image-sizing="thumbnail" data-is-inherited="1" data-show-sale-badge="false" class="wc-block-components-product-image wc-block-grid__product-image wc-block-components-product-image--aspect-ratio-1-1 wp-block-woocommerce-product-image"><a href="/motris-demo/product/demo-04/"><img width="313" height="313" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-4.jpg" class="attachment-large size-large" alt="Тормозной диск задний для Hyundai Solaris II" data-testid="product-image" data-image-id="75" style="object-fit:cover;aspect-ratio:1/1;" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-4.jpg 313w, /motris-demo/wp-content/uploads/2026/12/motris-demo-4-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-4-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-4-100x100.jpg 100w" sizes="auto, (max-width: 313px) 100vw, 313px"><div class="wc-block-components-product-image__inner-container" style="">
+			<div data-block-name="woocommerce/product-sale-badge" data-is-inherited="1" class="alignright wp-block-woocommerce-product-sale-badge"><div class="wc-block-components-product-sale-badge alignright wc-block-components-product-sale-badge--align-right" style=""><span class="wc-block-components-product-sale-badge__text" aria-hidden="true">Распродажа</span><span class="screen-reader-text">Товар со скидкой: Распродажа</span></div></div>
+		</div></a></div>
+		<h2 style="line-height:1.4" class="has-text-align-center wp-block-post-title has-medium-font-size"><a href="/motris-demo/product/demo-04/" target="_self">Тормозной диск задний для Hyundai Solaris II</a></h2>
+		<div data-block-name="woocommerce/product-price" data-font-size="small" data-is-inherited="1" data-style='{"spacing":{"margin":{"bottom":"1rem"}}}' data-text-align="center" style="margin-bottom:1rem" class="wp-block-woocommerce-product-price"><div class="wc-block-components-product-price wc-block-grid__product-price has-font-size has-small-font-size has-text-align-center" style="">
+					<del aria-hidden="true"><span class="woocommerce-Price-amount amount"><bdi>3 290 <span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">₽</span></bdi></span></del> <span class="screen-reader-text">Первоначальная цена составляла 3 290 ₽.</span><ins aria-hidden="true"><span class="woocommerce-Price-amount amount"><bdi>2 790 <span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">₽</span></bdi></span></ins><span class="screen-reader-text">Текущая цена: 2 790 ₽.</span>
+				</div></div>
+			<div class="motris-card">
+		<div class="motris-labels">
+							<span>Аналог</span>
+																<span>Акция −15%</span>
+					</div>
+		<div>Asterline · Артикул <span class="sku">DEMO-04</span></div>
+		<div><span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 26 шт.</span> · Срок поставки — уточните</div>
+		<span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Уточните характеристики автомобиля</span>		<div>Рейтинг — · Отзывов — 0</div>
+		<button class="motris-quick" type="button" aria-haspopup="dialog">Быстрый просмотр</button>
+		<dialog class="motris-preview" aria-label="Тормозной диск задний для Hyundai Solaris II">
+			<form method="dialog"><button>Закрыть</button></form>
+			<h3>Тормозной диск задний для Hyundai Solaris II</h3>
+			<img width="300" height="300" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-4-300x300.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Тормозной диск задний для Hyundai Solaris II" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-4-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-4-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-4-100x100.jpg 100w, /motris-demo/wp-content/uploads/2026/12/motris-demo-4.jpg 313w" sizes="auto, (max-width: 300px) 100vw, 300px">			<p><del aria-hidden="true"><span class="woocommerce-Price-amount amount">3 290 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></del> <span class="screen-reader-text">Первоначальная цена составляла 3 290 ₽.</span><ins aria-hidden="true"><span class="woocommerce-Price-amount amount">2 790 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></ins><span class="screen-reader-text">Текущая цена: 2 790 ₽.</span> · <span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 26 шт.</span></p>
+			<p>Демонстрационный товар. Применяемость указана для примера.</p>
+			<a href="/motris-demo/product/demo-04/">К товару</a>
+		</dialog>
+		<button type="button" data-motris-favorite="22" data-price="2790">В избранное</button><button type="button" data-compare="22">Сравнить</button>	</div>
+	<div class="motris-specs">
+			</div>
+		<form class="motris-buy" autocomplete="off">
+									<input type="number" aria-label="Количество" name="quantity" required value="1" min="1" max="26">
+				<button type="submit" name="add-to-cart" value="22">В корзину</button>
+	</form>
+	
+		
+				</li><li class="wc-block-product post-24 product type-product status-publish has-post-thumbnail product_brand-voltera product_cat-spark-plugs product_cat-motris-service  instock shipping-taxable purchasable product-type-simple">
+					
+		<div data-block-name="woocommerce/product-image" data-image-sizing="thumbnail" data-is-inherited="1" data-show-sale-badge="false" class="wc-block-components-product-image wc-block-grid__product-image wc-block-components-product-image--aspect-ratio-1-1 wp-block-woocommerce-product-image"><a href="/motris-demo/product/demo-06/"><img width="313" height="313" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-6.jpg" class="attachment-large size-large" alt="Свеча зажигания иридиевая 1.6 MPI" data-testid="product-image" data-image-id="77" style="object-fit:cover;aspect-ratio:1/1;" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-6.jpg 313w, /motris-demo/wp-content/uploads/2026/12/motris-demo-6-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-6-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-6-100x100.jpg 100w" sizes="auto, (max-width: 313px) 100vw, 313px"><div class="wc-block-components-product-image__inner-container" style="">
+			
+		</div></a></div>
+		<h2 style="line-height:1.4" class="has-text-align-center wp-block-post-title has-medium-font-size"><a href="/motris-demo/product/demo-06/" target="_self">Свеча зажигания иридиевая 1.6 MPI</a></h2>
+		<div data-block-name="woocommerce/product-price" data-font-size="small" data-is-inherited="1" data-style='{"spacing":{"margin":{"bottom":"1rem"}}}' data-text-align="center" style="margin-bottom:1rem" class="wp-block-woocommerce-product-price"><div class="wc-block-components-product-price wc-block-grid__product-price has-font-size has-small-font-size has-text-align-center" style="">
+					<span class="woocommerce-Price-amount amount"><bdi>1 190 <span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">₽</span></bdi></span>
+				</div></div>
+			<div class="motris-card">
+		<div class="motris-labels">
+							<span>Аналог</span>
+														</div>
+		<div>Voltera · Артикул <span class="sku">DEMO-06</span></div>
+		<div><span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 11 шт.</span> · Срок поставки — уточните</div>
+		<span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Уточните характеристики автомобиля</span>		<div>Рейтинг — · Отзывов — 0</div>
+		<button class="motris-quick" type="button" aria-haspopup="dialog">Быстрый просмотр</button>
+		<dialog class="motris-preview" aria-label="Свеча зажигания иридиевая 1.6 MPI">
+			<form method="dialog"><button>Закрыть</button></form>
+			<h3>Свеча зажигания иридиевая 1.6 MPI</h3>
+			<img width="300" height="300" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-6-300x300.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Свеча зажигания иридиевая 1.6 MPI" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-6-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-6-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-6-100x100.jpg 100w, /motris-demo/wp-content/uploads/2026/12/motris-demo-6.jpg 313w" sizes="auto, (max-width: 300px) 100vw, 300px">			<p><span class="woocommerce-Price-amount amount">1 190 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span> · <span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 11 шт.</span></p>
+			<p>Демонстрационный товар. Применяемость указана для примера.</p>
+			<a href="/motris-demo/product/demo-06/">К товару</a>
+		</dialog>
+		<button type="button" data-motris-favorite="24" data-price="1190">В избранное</button><button type="button" data-compare="24">Сравнить</button>	</div>
+	<div class="motris-specs">
+			</div>
+		<form class="motris-buy" autocomplete="off">
+									<input type="number" aria-label="Количество" name="quantity" required value="1" min="1" max="11">
+				<button type="submit" name="add-to-cart" value="24">В корзину</button>
+	</form>
+	
+		
+				</li><li class="wc-block-product post-25 product type-product status-publish has-post-thumbnail product_brand-mirox product_cat-engine-oil product_cat-motris-service last instock sale shipping-taxable purchasable product-type-simple">
+					
+		<div data-block-name="woocommerce/product-image" data-image-sizing="thumbnail" data-is-inherited="1" data-show-sale-badge="false" class="wc-block-components-product-image wc-block-grid__product-image wc-block-components-product-image--aspect-ratio-1-1 wp-block-woocommerce-product-image"><a href="/motris-demo/product/demo-07/"><img width="313" height="313" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-7.jpg" class="attachment-large size-large" alt="Моторное масло 5W-30, синтетическое, 4 л" data-testid="product-image" data-image-id="78" style="object-fit:cover;aspect-ratio:1/1;" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-7.jpg 313w, /motris-demo/wp-content/uploads/2026/12/motris-demo-7-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-7-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-7-100x100.jpg 100w" sizes="auto, (max-width: 313px) 100vw, 313px"><div class="wc-block-components-product-image__inner-container" style="">
+			<div data-block-name="woocommerce/product-sale-badge" data-is-inherited="1" class="alignright wp-block-woocommerce-product-sale-badge"><div class="wc-block-components-product-sale-badge alignright wc-block-components-product-sale-badge--align-right" style=""><span class="wc-block-components-product-sale-badge__text" aria-hidden="true">Распродажа</span><span class="screen-reader-text">Товар со скидкой: Распродажа</span></div></div>
+		</div></a></div>
+		<h2 style="line-height:1.4" class="has-text-align-center wp-block-post-title has-medium-font-size"><a href="/motris-demo/product/demo-07/" target="_self">Моторное масло 5W-30, синтетическое, 4 л</a></h2>
+		<div data-block-name="woocommerce/product-price" data-font-size="small" data-is-inherited="1" data-style='{"spacing":{"margin":{"bottom":"1rem"}}}' data-text-align="center" style="margin-bottom:1rem" class="wp-block-woocommerce-product-price"><div class="wc-block-components-product-price wc-block-grid__product-price has-font-size has-small-font-size has-text-align-center" style="">
+					<del aria-hidden="true"><span class="woocommerce-Price-amount amount"><bdi>3 650 <span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">₽</span></bdi></span></del> <span class="screen-reader-text">Первоначальная цена составляла 3 650 ₽.</span><ins aria-hidden="true"><span class="woocommerce-Price-amount amount"><bdi>3 190 <span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">₽</span></bdi></span></ins><span class="screen-reader-text">Текущая цена: 3 190 ₽.</span>
+				</div></div>
+			<div class="motris-card">
+		<div class="motris-labels">
+							<span>Аналог</span>
+																<span>Акция −13%</span>
+					</div>
+		<div>Mirox · Артикул <span class="sku">DEMO-07</span></div>
+		<div><span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 18 шт.</span> · Срок поставки — уточните</div>
+		<span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Уточните характеристики автомобиля</span>		<div>Рейтинг — · Отзывов — 0</div>
+		<button class="motris-quick" type="button" aria-haspopup="dialog">Быстрый просмотр</button>
+		<dialog class="motris-preview" aria-label="Моторное масло 5W-30, синтетическое, 4 л">
+			<form method="dialog"><button>Закрыть</button></form>
+			<h3>Моторное масло 5W-30, синтетическое, 4 л</h3>
+			<img width="300" height="300" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-7-300x300.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Моторное масло 5W-30, синтетическое, 4 л" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-7-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-7-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-7-100x100.jpg 100w, /motris-demo/wp-content/uploads/2026/12/motris-demo-7.jpg 313w" sizes="auto, (max-width: 300px) 100vw, 300px">			<p><del aria-hidden="true"><span class="woocommerce-Price-amount amount">3 650 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></del> <span class="screen-reader-text">Первоначальная цена составляла 3 650 ₽.</span><ins aria-hidden="true"><span class="woocommerce-Price-amount amount">3 190 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></ins><span class="screen-reader-text">Текущая цена: 3 190 ₽.</span> · <span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 18 шт.</span></p>
+			<p>Демонстрационный товар. Применяемость указана для примера.</p>
+			<a href="/motris-demo/product/demo-07/">К товару</a>
+		</dialog>
+		<button type="button" data-motris-favorite="25" data-price="3190">В избранное</button><button type="button" data-compare="25">Сравнить</button>	</div>
+	<div class="motris-specs">
+			</div>
+		<form class="motris-buy" autocomplete="off">
+									<input type="number" aria-label="Количество" name="quantity" required value="1" min="1" max="18">
+				<button type="submit" name="add-to-cart" value="25">В корзину</button>
+	</form>
+	
+		
+				</li><li class="wc-block-product post-28 product type-product status-publish has-post-thumbnail product_brand-nordvale product_cat-air-filters product_cat-motris-service first instock shipping-taxable purchasable product-type-simple">
+					
+		<div data-block-name="woocommerce/product-image" data-image-sizing="thumbnail" data-is-inherited="1" data-show-sale-badge="false" class="wc-block-components-product-image wc-block-grid__product-image wc-block-components-product-image--aspect-ratio-1-1 wp-block-woocommerce-product-image"><a href="/motris-demo/product/demo-10/"><img width="313" height="313" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-10.jpg" class="attachment-large size-large" alt="Воздушный фильтр двигателя Hyundai Solaris II" data-testid="product-image" data-image-id="81" style="object-fit:cover;aspect-ratio:1/1;" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-10.jpg 313w, /motris-demo/wp-content/uploads/2026/12/motris-demo-10-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-10-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-10-100x100.jpg 100w" sizes="auto, (max-width: 313px) 100vw, 313px"><div class="wc-block-components-product-image__inner-container" style="">
+			
+		</div></a></div>
+		<h2 style="line-height:1.4" class="has-text-align-center wp-block-post-title has-medium-font-size"><a href="/motris-demo/product/demo-10/" target="_self">Воздушный фильтр двигателя Hyundai Solaris II</a></h2>
+		<div data-block-name="woocommerce/product-price" data-font-size="small" data-is-inherited="1" data-style='{"spacing":{"margin":{"bottom":"1rem"}}}' data-text-align="center" style="margin-bottom:1rem" class="wp-block-woocommerce-product-price"><div class="wc-block-components-product-price wc-block-grid__product-price has-font-size has-small-font-size has-text-align-center" style="">
+					<span class="woocommerce-Price-amount amount"><bdi>820 <span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">₽</span></bdi></span>
+				</div></div>
+			<div class="motris-card">
+		<div class="motris-labels">
+							<span>Аналог</span>
+														</div>
+		<div>Nordvale · Артикул <span class="sku">DEMO-10</span></div>
+		<div><span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 10 шт.</span> · Срок поставки — уточните</div>
+		<span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Уточните характеристики автомобиля</span>		<div>Рейтинг — · Отзывов — 0</div>
+		<button class="motris-quick" type="button" aria-haspopup="dialog">Быстрый просмотр</button>
+		<dialog class="motris-preview" aria-label="Воздушный фильтр двигателя Hyundai Solaris II">
+			<form method="dialog"><button>Закрыть</button></form>
+			<h3>Воздушный фильтр двигателя Hyundai Solaris II</h3>
+			<img width="300" height="300" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-10-300x300.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Воздушный фильтр двигателя Hyundai Solaris II" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-10-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-10-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-10-100x100.jpg 100w, /motris-demo/wp-content/uploads/2026/12/motris-demo-10.jpg 313w" sizes="auto, (max-width: 300px) 100vw, 300px">			<p><span class="woocommerce-Price-amount amount">820 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span> · <span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 10 шт.</span></p>
+			<p>Демонстрационный товар. Применяемость указана для примера.</p>
+			<a href="/motris-demo/product/demo-10/">К товару</a>
+		</dialog>
+		<button type="button" data-motris-favorite="28" data-price="820">В избранное</button><button type="button" data-compare="28">Сравнить</button>	</div>
+	<div class="motris-specs">
+			</div>
+		<form class="motris-buy" autocomplete="off">
+									<input type="number" aria-label="Количество" name="quantity" required value="1" min="1" max="10">
+				<button type="submit" name="add-to-cart" value="28">В корзину</button>
+	</form>
+	
+		
+				</li><li class="wc-block-product post-32 product type-product status-publish has-post-thumbnail product_brand-voltera product_cat-brake-pads  instock shipping-taxable purchasable product-type-simple">
+					
+		<div data-block-name="woocommerce/product-image" data-image-sizing="thumbnail" data-is-inherited="1" data-show-sale-badge="false" class="wc-block-components-product-image wc-block-grid__product-image wc-block-components-product-image--aspect-ratio-1-1 wp-block-woocommerce-product-image"><a href="/motris-demo/product/demo-14/"><img width="313" height="313" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-14.jpg" class="attachment-large size-large" alt="Тормозные колодки задние для Hyundai Solaris II, комплект" data-testid="product-image" data-image-id="85" style="object-fit:cover;aspect-ratio:1/1;" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-14.jpg 313w, /motris-demo/wp-content/uploads/2026/12/motris-demo-14-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-14-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-14-100x100.jpg 100w" sizes="auto, (max-width: 313px) 100vw, 313px"><div class="wc-block-components-product-image__inner-container" style="">
+			
+		</div></a></div>
+		<h2 style="line-height:1.4" class="has-text-align-center wp-block-post-title has-medium-font-size"><a href="/motris-demo/product/demo-14/" target="_self">Тормозные колодки задние для Hyundai Solaris II, комплект</a></h2>
+		<div data-block-name="woocommerce/product-price" data-font-size="small" data-is-inherited="1" data-style='{"spacing":{"margin":{"bottom":"1rem"}}}' data-text-align="center" style="margin-bottom:1rem" class="wp-block-woocommerce-product-price"><div class="wc-block-components-product-price wc-block-grid__product-price has-font-size has-small-font-size has-text-align-center" style="">
+					<span class="woocommerce-Price-amount amount"><bdi>2 050 <span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">₽</span></bdi></span>
+				</div></div>
+			<div class="motris-card">
+		<div class="motris-labels">
+							<span>Аналог</span>
+														</div>
+		<div>Voltera · Артикул <span class="sku">DEMO-14</span></div>
+		<div><span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 9 шт.</span> · Срок поставки — уточните</div>
+		<span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Уточните характеристики автомобиля</span>		<div>Рейтинг — · Отзывов — 0</div>
+		<button class="motris-quick" type="button" aria-haspopup="dialog">Быстрый просмотр</button>
+		<dialog class="motris-preview" aria-label="Тормозные колодки задние для Hyundai Solaris II, комплект">
+			<form method="dialog"><button>Закрыть</button></form>
+			<h3>Тормозные колодки задние для Hyundai Solaris II, комплект</h3>
+			<img width="300" height="300" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-14-300x300.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Тормозные колодки задние для Hyundai Solaris II, комплект" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-14-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-14-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-14-100x100.jpg 100w, /motris-demo/wp-content/uploads/2026/12/motris-demo-14.jpg 313w" sizes="auto, (max-width: 300px) 100vw, 300px">			<p><span class="woocommerce-Price-amount amount">2 050 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span> · <span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 9 шт.</span></p>
+			<p>Демонстрационный товар. Применяемость указана для примера.</p>
+			<a href="/motris-demo/product/demo-14/">К товару</a>
+		</dialog>
+		<button type="button" data-motris-favorite="32" data-price="2050">В избранное</button><button type="button" data-compare="32">Сравнить</button>	</div>
+	<div class="motris-specs">
+			</div>
+		<form class="motris-buy" autocomplete="off">
+									<input type="number" aria-label="Количество" name="quantity" required value="1" min="1" max="9">
+				<button type="submit" name="add-to-cart" value="32">В корзину</button>
+	</form>
+	
+		
+				</li><li class="wc-block-product post-33 product type-product status-publish has-post-thumbnail product_brand-mirox product_cat-batteries  instock sale shipping-taxable purchasable product-type-simple">
+					
+		<div data-block-name="woocommerce/product-image" data-image-sizing="thumbnail" data-is-inherited="1" data-show-sale-badge="false" class="wc-block-components-product-image wc-block-grid__product-image wc-block-components-product-image--aspect-ratio-1-1 wp-block-woocommerce-product-image"><a href="/motris-demo/product/demo-15/"><img width="313" height="313" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-15.jpg" class="attachment-large size-large" alt="Аккумулятор 60 А·ч, 540 А, обратная полярность" data-testid="product-image" data-image-id="86" style="object-fit:cover;aspect-ratio:1/1;" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-15.jpg 313w, /motris-demo/wp-content/uploads/2026/12/motris-demo-15-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-15-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-15-100x100.jpg 100w" sizes="auto, (max-width: 313px) 100vw, 313px"><div class="wc-block-components-product-image__inner-container" style="">
+			<div data-block-name="woocommerce/product-sale-badge" data-is-inherited="1" class="alignright wp-block-woocommerce-product-sale-badge"><div class="wc-block-components-product-sale-badge alignright wc-block-components-product-sale-badge--align-right" style=""><span class="wc-block-components-product-sale-badge__text" aria-hidden="true">Распродажа</span><span class="screen-reader-text">Товар со скидкой: Распродажа</span></div></div>
+		</div></a></div>
+		<h2 style="line-height:1.4" class="has-text-align-center wp-block-post-title has-medium-font-size"><a href="/motris-demo/product/demo-15/" target="_self">Аккумулятор 60 А·ч, 540 А, обратная полярность</a></h2>
+		<div data-block-name="woocommerce/product-price" data-font-size="small" data-is-inherited="1" data-style='{"spacing":{"margin":{"bottom":"1rem"}}}' data-text-align="center" style="margin-bottom:1rem" class="wp-block-woocommerce-product-price"><div class="wc-block-components-product-price wc-block-grid__product-price has-font-size has-small-font-size has-text-align-center" style="">
+					<del aria-hidden="true"><span class="woocommerce-Price-amount amount"><bdi>7 990 <span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">₽</span></bdi></span></del> <span class="screen-reader-text">Первоначальная цена составляла 7 990 ₽.</span><ins aria-hidden="true"><span class="woocommerce-Price-amount amount"><bdi>6 990 <span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">₽</span></bdi></span></ins><span class="screen-reader-text">Текущая цена: 6 990 ₽.</span>
+				</div></div>
+			<div class="motris-card">
+		<div class="motris-labels">
+							<span>Аналог</span>
+																<span>Акция −13%</span>
+					</div>
+		<div>Mirox · Артикул <span class="sku">DEMO-15</span></div>
+		<div><span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 16 шт.</span> · Срок поставки — уточните</div>
+		<span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Уточните характеристики автомобиля</span>		<div>Рейтинг — · Отзывов — 0</div>
+		<button class="motris-quick" type="button" aria-haspopup="dialog">Быстрый просмотр</button>
+		<dialog class="motris-preview" aria-label="Аккумулятор 60 А·ч, 540 А, обратная полярность">
+			<form method="dialog"><button>Закрыть</button></form>
+			<h3>Аккумулятор 60 А·ч, 540 А, обратная полярность</h3>
+			<img width="300" height="300" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-15-300x300.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Аккумулятор 60 А·ч, 540 А, обратная полярность" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-15-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-15-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-15-100x100.jpg 100w, /motris-demo/wp-content/uploads/2026/12/motris-demo-15.jpg 313w" sizes="auto, (max-width: 300px) 100vw, 300px">			<p><del aria-hidden="true"><span class="woocommerce-Price-amount amount">7 990 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></del> <span class="screen-reader-text">Первоначальная цена составляла 7 990 ₽.</span><ins aria-hidden="true"><span class="woocommerce-Price-amount amount">6 990 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span></ins><span class="screen-reader-text">Текущая цена: 6 990 ₽.</span> · <span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 16 шт.</span></p>
+			<p>Демонстрационный товар. Применяемость указана для примера.</p>
+			<a href="/motris-demo/product/demo-15/">К товару</a>
+		</dialog>
+		<button type="button" data-motris-favorite="33" data-price="6990">В избранное</button><button type="button" data-compare="33">Сравнить</button>	</div>
+	<div class="motris-specs">
+			</div>
+		<form class="motris-buy" autocomplete="off">
+									<input type="number" aria-label="Количество" name="quantity" required value="1" min="1" max="16">
+				<button type="submit" name="add-to-cart" value="33">В корзину</button>
+	</form>
+	
+		
+				</li><li class="wc-block-product post-34 product type-product status-publish has-post-thumbnail product_brand-mirox product_cat-batteries last instock shipping-taxable purchasable product-type-simple">
+					
+		<div data-block-name="woocommerce/product-image" data-image-sizing="thumbnail" data-is-inherited="1" data-show-sale-badge="false" class="wc-block-components-product-image wc-block-grid__product-image wc-block-components-product-image--aspect-ratio-1-1 wp-block-woocommerce-product-image"><a href="/motris-demo/product/demo-16/"><img width="313" height="313" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-16.jpg" class="attachment-large size-large" alt="Аккумулятор 65 А·ч, 600 А, обратная полярность" data-testid="product-image" data-image-id="87" style="object-fit:cover;aspect-ratio:1/1;" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-16.jpg 313w, /motris-demo/wp-content/uploads/2026/12/motris-demo-16-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-16-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-16-100x100.jpg 100w" sizes="auto, (max-width: 313px) 100vw, 313px"><div class="wc-block-components-product-image__inner-container" style="">
+			
+		</div></a></div>
+		<h2 style="line-height:1.4" class="has-text-align-center wp-block-post-title has-medium-font-size"><a href="/motris-demo/product/demo-16/" target="_self">Аккумулятор 65 А·ч, 600 А, обратная полярность</a></h2>
+		<div data-block-name="woocommerce/product-price" data-font-size="small" data-is-inherited="1" data-style='{"spacing":{"margin":{"bottom":"1rem"}}}' data-text-align="center" style="margin-bottom:1rem" class="wp-block-woocommerce-product-price"><div class="wc-block-components-product-price wc-block-grid__product-price has-font-size has-small-font-size has-text-align-center" style="">
+					<span class="woocommerce-Price-amount amount"><bdi>9 450 <span class="woocommerce-Price-currencySymbol" translate="no" dir="auto">₽</span></bdi></span>
+				</div></div>
+			<div class="motris-card">
+		<div class="motris-labels">
+							<span>Аналог</span>
+														</div>
+		<div>Mirox · Артикул <span class="sku">DEMO-16</span></div>
+		<div><span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 23 шт.</span> · Срок поставки — уточните</div>
+		<span class="motris-fit-badge" data-status="partial"><svg aria-hidden="true" width="18" height="18" viewbox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+			<circle cx="10" cy="10" r="9"></circle>
+			<path class="fit" d="M5 10l3 3 6-6"></path>
+			<path class="incompatible" d="M7 7l6 6m0-6l-6 6"></path>
+			<path class="check" d="M10 5v6m0 3v.1"></path>
+		</svg>Уточните характеристики автомобиля</span>		<div>Рейтинг — · Отзывов — 0</div>
+		<button class="motris-quick" type="button" aria-haspopup="dialog">Быстрый просмотр</button>
+		<dialog class="motris-preview" aria-label="Аккумулятор 65 А·ч, 600 А, обратная полярность">
+			<form method="dialog"><button>Закрыть</button></form>
+			<h3>Аккумулятор 65 А·ч, 600 А, обратная полярность</h3>
+			<img width="300" height="300" src="/motris-demo/wp-content/uploads/2026/12/motris-demo-16-300x300.jpg" class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt="Аккумулятор 65 А·ч, 600 А, обратная полярность" loading="lazy" decoding="async" srcset="/motris-demo/wp-content/uploads/2026/12/motris-demo-16-300x300.jpg 300w, /motris-demo/wp-content/uploads/2026/12/motris-demo-16-150x150.jpg 150w, /motris-demo/wp-content/uploads/2026/12/motris-demo-16-100x100.jpg 100w, /motris-demo/wp-content/uploads/2026/12/motris-demo-16.jpg 313w" sizes="auto, (max-width: 300px) 100vw, 300px">			<p><span class="woocommerce-Price-amount amount">9 450 <span class="woocommerce-Price-currencySymbol" dir="auto">₽</span></span> · <span class="motris-stock has-success-color"><svg aria-hidden="true" focusable="false" width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M7 12l3 3 7-7"></path></svg>В наличии — на складе 23 шт.</span></p>
+			<p>Демонстрационный товар. Применяемость указана для примера.</p>
+			<a href="/motris-demo/product/demo-16/">К товару</a>
+		</dialog>
+		<button type="button" data-motris-favorite="34" data-price="9450">В избранное</button><button type="button" data-compare="34">Сравнить</button>	</div>
+	<div class="motris-specs">
+			</div>
+		<form class="motris-buy" autocomplete="off">
+									<input type="number" aria-label="Количество" name="quantity" required value="1" min="1" max="23">
+				<button type="submit" name="add-to-cart" value="34">В корзину</button>
+	</form>
+	
+		
+				</li></ul>
+
+		
+
+		
+	</div>
+	
+</main>
+
+
+<footer class="wp-block-template-part"><div class="motris-footer">
+<div><a class="motris-footer__brand" href="/motris-demo/">MOTRIS</a></div>
+<nav aria-label="Подвал"><a href="/motris-demo/catalog/">Каталог</a><a href="/motris-demo/brands/">Бренды</a><a href="/motris-demo/vehicles/">Автомобили</a><a href="/motris-demo/sitemap/">Карта сайта</a><a href="/motris-demo/offers/">Акции</a><a href="/motris-demo/sale/">Уценка</a><a href="/motris-demo/gifts/">Подарки</a><a href="/motris-demo/recommendations/">Рекомендации</a><a href="/motris-demo/guest-order/">Гостевой заказ</a><a href="/motris-demo/help/">Помощь в подборе</a><a href="/motris-demo/advantages/">Преимущества MOTRIS</a><a href="/motris-demo/delivery/">Доставка</a><a href="/motris-demo/pickup/">Самовывоз</a><a href="/motris-demo/payment/">Оплата</a><a href="/motris-demo/warranty/">Гарантии</a><a href="/motris-demo/authenticity/">Проверка оригинальности</a></nav>
+</div>
+
+</footer>
+</div>
+	<dialog id="motris-mini" aria-label="Корзина" data-cart="/motris-demo/cart/">
+		<form method="dialog"><button>Закрыть</button></form>
+		<h2>Корзина</h2><div aria-live="polite"></div>
+		<p><a class="wp-element-button" href="/motris-demo/cart/">Перейти в корзину</a></p>
+	</dialog>
+	<div class="wp-interactivity-router-loading-bar"></div><div style="position:absolute;margin:-1px;padding:0;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);border:0;word-wrap:normal !important;"><p id="a11y-speak-intro-text" class="a11y-speak-intro-text" hidden>Уведомления</p><div id="a11y-speak-assertive" class="a11y-speak-region" aria-live="assertive" aria-relevant="additions text" aria-atomic="true"></div><div id="a11y-speak-polite" class="a11y-speak-region" aria-live="polite" aria-relevant="additions text" aria-atomic="true"></div></div><script src="/motris-demo/data.js"></script><script src="/motris-demo/wp-content/themes/motris/assets/menu.js"></script><script src="/motris-demo/demo.js"></script><script src="/motris-demo/basket.js"></script><script src="/motris-demo/catalog.js"></script><script src="/motris-demo/wp-content/plugins/motris/catalog-display.js"></script></body>
+</html>

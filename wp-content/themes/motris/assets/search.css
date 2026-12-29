@@ -1,0 +1,81 @@
+.motris-search {
+	display: flex;
+	min-height: 3rem;
+}
+
+.motris-search input {
+	flex: 1;
+	min-width: 0;
+	padding: .5rem 1rem;
+	border: none;
+	border-radius: .5rem 0 0 .5rem;
+	color: var(--wp--preset--color--text);
+	background: var(--wp--preset--color--white);
+}
+
+.motris-search input::placeholder {
+	color: var(--wp--preset--color--muted);
+}
+
+.motris-search button {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	border: none;
+	border-radius: 0 .5rem .5rem 0;
+	padding: .5rem .875rem;
+	font: var(--wp--custom--weight--semibold) var(--wp--preset--font-size--body)/var(--wp--custom--leading--body) var(--wp--preset--font-family--inter);
+	color: var(--wp--preset--color--navy);
+	background: var(--wp--preset--color--orange);
+	cursor: pointer;
+}
+
+.motris-search button:hover {
+	text-decoration: underline;
+	text-underline-offset: .25em;
+}
+
+.motris-search svg {
+	width: 1.25rem;
+	height: 1.25rem;
+	fill: none;
+	stroke: currentColor;
+	stroke-linecap: round;
+	stroke-width: 2;
+}
+
+.motris-search :focus-visible {
+	outline: 3px solid var(--wp--preset--color--navy);
+	outline-offset: -5px;
+}
+
+.motris-search { position: relative; }
+
+.motris-suggestions {
+	position: absolute;
+	z-index: 20;
+	top: 100%;
+	inset-inline: 0;
+	max-height: 55vh;
+	overflow-y: auto;
+	overflow-wrap: anywhere;
+	border-radius: .5rem;
+	background: var(--wp--preset--color--white);
+	box-shadow: 0 .5rem 1rem #0002;
+}
+
+.motris-suggestions a {
+	display: flex;
+	gap: .75rem;
+	align-items: center;
+	padding: .75rem;
+	color: var(--wp--preset--color--navy);
+}
+
+.motris-suggestion-price {
+	font-family: var(--wp--preset--font-family--manrope);
+	font-weight: var(--wp--custom--weight--bold);
+	font-variant-numeric: tabular-nums;
+}
+
+.motris-suggestions img { object-fit: contain; }

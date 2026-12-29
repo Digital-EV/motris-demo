@@ -1,0 +1,35 @@
+.single-product main .wp-block-woocommerce-product-image-gallery .onsale {
+	inset: .75rem auto auto .75rem;
+	min-height: 0;
+	line-height: 1.4;
+	padding: .375rem .75rem;
+	border-radius: .5rem;
+	background: var(--wp--preset--color--orange);
+	color: var(--wp--preset--color--navy);
+}
+
+.single-product main .motris-details details {
+	border-color: var(--wp--preset--color--border);
+}
+
+.single-product main [data-favorite-product],
+.single-product main .wp-block-column > [data-compare] {
+	margin-block: .75rem;
+}
+
+.single-product main .motris-fit a {
+	display: inline-block;
+	margin-inline-end: 1rem;
+}
+
+.single-product main .motris-fit-badge { display: flex; }
+.single-product main .wp-block-post-title { text-wrap: balance; }
+
+@media (max-width: 781px) {
+	.single-product main .wp-block-columns:has(.wp-block-woocommerce-product-image-gallery) {
+		gap: 1rem;
+	}
+	.single-product main .wp-block-woocommerce-product-image-gallery .images {
+		margin-bottom: 0;
+	}
+}
